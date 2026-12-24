@@ -1,18 +1,73 @@
 ---
-import { EMAIL, languages } from '../content/index.js';
+import { EMAIL, guidePath, languages } from '../content/index.js';
 import '../styles/site.css';
 
-const { t, page, title, description } = Astro.props;
+/** `guide`: the guide's id, or `list` for the page that lists them. `faq` and `article` add what search engines read. */
+const { t, page, title, description, guide, faq, article } = Astro.props;
 const other = t.lang === 'en' ? languages.es : languages.en;
 const slug = page === 'home' ? '' : `${page}/`;
+/** This page's address in a language, without the first slash. */
+const pathIn = (lang) => (guide ? guidePath(lang, guide === 'list' ? undefined : guide) : `${languages[lang].path.slice(1)}${slug}`);
 const absolute = (path) => new URL(path, Astro.site).href;
 const links = [
   ['home', ''],
   ['security', 'security/'],
   ['creator', 'creator/'],
+  ['guides', guidePath(t.lang).slice(t.path.length - 1)],
   ['downloads', 'downloads/'],
   ['privacy', 'privacy/'],
 ];
+/** What the page is, for search engines: data in JSON-LD, which no browser runs. Only what the page itself says. */
+const studio = { '@type': 'Organization', '@id': absolute('#studio'), name: 'Prometeo Studio', url: absolute(''), logo: absolute('icon-512.png'), email: EMAIL };
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    studio,
+    { '@type': 'WebSite', '@id': absolute('#site'), name: 'Prometeo Launcher', alternateName: ['Prometeo', 'Prometeo Studio'], url: absolute(''), publisher: { '@id': studio['@id'] } },
+    ...(page === 'home'
+      ? [
+          {
+            '@type': 'SoftwareApplication',
+            name: 'Prometeo Launcher',
+            description,
+            url: absolute(pathIn(t.lang)),
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'Windows, Linux',
+            isAccessibleForFree: true,
+            creativeWorkStatus: 'Not released yet',
+            inLanguage: t.lang,
+            image: absolute(t.og.slice(1)),
+            publisher: { '@id': studio['@id'] },
+          },
+        ]
+      : []),
+    ...(article
+      ? [
+          {
+            '@type': 'Article',
+            headline: title,
+            description,
+            inLanguage: t.lang,
+            datePublished: article,
+            dateModified: article,
+            image: absolute(t.og.slice(1)),
+            mainEntityOfPage: absolute(pathIn(t.lang)),
+            author: { '@id': studio['@id'] },
+            publisher: { '@id': studio['@id'] },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              ['Prometeo Launcher', t.path.slice(1)],
+              [t.nav.guides, guidePath(t.lang)],
+              [title, pathIn(t.lang)],
+            ].map(([name, path], index) => ({ '@type': 'ListItem', position: index + 1, name, item: absolute(path) })),
+          },
+        ]
+      : []),
+    ...(faq ? [{ '@type': 'FAQPage', mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }] : []),
+  ],
+};
 ---
 <!doctype html>
 <html lang={t.lang}>
@@ -22,19 +77,22 @@ const links = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
-    <link rel="canonical" href={absolute(`${t.path.slice(1)}${slug}`)} />
-    <link rel="alternate" hreflang="en" href={absolute(slug)} />
-    <link rel="alternate" hreflang="es" href={absolute(`es/${slug}`)} />
-    <link rel="alternate" hreflang="x-default" href={absolute(slug)} />
-    <meta property="og:type" content="website" />
+    <link rel="canonical" href={absolute(pathIn(t.lang))} />
+    <link rel="alternate" hreflang="en" href={absolute(pathIn('en'))} />
+    <link rel="alternate" hreflang="es" href={absolute(pathIn('es'))} />
+    <link rel="alternate" hreflang="x-default" href={absolute(pathIn('en'))} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content="Prometeo Launcher" />
+    <meta property="og:locale" content={t.lang === 'es' ? 'es_ES' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={absolute(`${t.path.slice(1)}${slug}`)} />
+    <meta property="og:url" content={absolute(pathIn(t.lang))} />
     <meta property="og:image" content={absolute(t.og.slice(1))} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
     <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body data-page={page}>
@@ -51,7 +109,7 @@ const links = [
             <a href={`${t.path}${path}`} aria-current={key === page ? 'page' : undefined}>{t.nav[key]}</a>
           ))}
         </nav>
-        <a class="lang" href={`${other.path}${slug}`} hreflang={other.lang} lang={other.lang}>{t.switchTo}</a>
+        <a class="lang" href={`/${pathIn(other.lang)}`} hreflang={other.lang} lang={other.lang}>{t.switchTo}</a>
       </div>
     </header>
     <main id="main">

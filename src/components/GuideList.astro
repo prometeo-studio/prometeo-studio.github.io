@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import GuideCards from './GuideCards.astro';
+import { guides, languages } from '../content/index.js';
+
+/** The page that lists the guides of a language. */
+const { lang } = Astro.props;
+const t = languages[lang];
+const g = guides[lang];
+---
+<Base t={t} page="guides" guide="list" title={`${g.title} | Prometeo Launcher`} description={g.description}>
+  <section class="head">
+    <div class="wrap">
+      <h1>{g.h1}</h1>
+      <p class="lead">{g.lead}</p>
+    </div>
+  </section>
+  <section class="flush"><div class="wrap"><GuideCards lang={lang} /></div></section>
+</Base>

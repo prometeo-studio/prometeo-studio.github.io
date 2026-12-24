@@ -1,0 +1,18 @@
+---
+import { guidePath, guides } from '../content/index.js';
+
+/** Links to the guides of a language, all of them but `except`. */
+const { lang, except } = Astro.props;
+const items = guides[lang].items.filter((guide) => guide.id !== except);
+---
+<ul class="guides">
+  {items.map((guide) => (
+    <li>
+      <a href={`/${guidePath(lang, guide.id)}`}>
+        <h3>{guide.title}</h3>
+        <p>{guide.lead}</p>
+        <span>{guides[lang].read}</span>
+      </a>
+    </li>
+  ))}
+</ul>

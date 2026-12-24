@@ -26,11 +26,19 @@ exception is `404.html`, which is served at any depth and therefore uses `BASE_P
 ## Layout
 
 - `src/content/<language>.js`: every text, one file per language. English is at the root, Spanish under `es/`.
+- `src/content/guides/<language>.js`: the guides. `id` joins a guide with the same one in the other language; each language has its own addresses.
 - `src/pages/[...lang]/`: one template per page, used by both languages. `404.astro` carries both.
 - `src/components/`: the screenshots and the sandbox diagram.
 - `src/styles/site.css`: all the styling. Dark by default, light when the system asks for it.
 - `public/`: fonts (Figtree, SIL Open Font License), the logo, the licence and the sharing pictures.
 - `brand/`: the logo at several sizes.
+
+## Search engines
+
+Every page has its own title (65 characters at most) and description (170), a canonical address and its pair in the other language; the
+sitemap says the same. `Base.astro` adds data in JSON-LD, which no browser runs: only what the page already says, with no
+ratings or claims. `make check` fails when any of it is missing, repeated or too long. The word Minecraft describes, and never leads,
+the product's name, as Mojang's usage guidelines ask.
 
 ## Screenshots
 

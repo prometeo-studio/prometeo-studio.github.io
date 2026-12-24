@@ -4,7 +4,7 @@ export default {
   switchTo: 'Español',
   og: '/og-en.png',
   skip: 'Skip to content',
-  nav: { label: 'Main', home: 'Launcher', security: 'Security', creator: 'Creator', downloads: 'Downloads', privacy: 'Privacy' },
+  nav: { label: 'Main', home: 'Launcher', security: 'Security', creator: 'Creator', guides: 'Guides', downloads: 'Downloads', privacy: 'Privacy' },
   footer: {
     tagline: 'An unofficial Minecraft: Java Edition launcher for Windows and Linux that looks after your computer.',
     notice: 'NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.',
@@ -15,8 +15,9 @@ export default {
   },
 
   home: {
-    title: 'Prometeo Launcher: run mods without handing over your PC',
-    description: 'An unofficial Minecraft: Java Edition launcher for Windows and Linux. It sandboxes the game, installs mods from Modrinth, builds modpacks and has no telemetry.',
+    title: 'Prometeo Launcher: a mod launcher for Minecraft Java',
+    description: 'An unofficial Minecraft: Java Edition launcher for Windows and Linux, free and with no ads. Install mods, Fabric, Forge and modpacks with the game in a sandbox.',
+    kicker: 'A mod launcher for Minecraft: Java Edition',
     h1: ['Run the mods.', 'Keep your computer.'],
     lead: 'Prometeo installs and starts Minecraft: Java Edition with the game inside a sandbox, so mods work in their own folder and not in your documents.',
     primary: 'Downloads: coming soon',
@@ -50,7 +51,7 @@ export default {
       points: [
         ['Your files stay out', 'The game writes to its own folder. Your documents and browser data are out of its reach.'],
         ['The network is watched', 'A bare IP address, a channel often used to steal data or your home network need your permission, with the mod named.'],
-        ['Fractureiser is stopped', 'Every jar is scanned on your machine. If it matches the published Fractureiser samples, the game does not start.'],
+        ['Known malware is flagged', 'Every jar is scanned on your machine and compared with a signed list of documented malware. On a match the game does not start and you are offered to remove it.'],
       ],
       questionAlt: 'A launcher prompt: a mod wants to connect to discord.com, rated critical, with buttons to block, allow once or always allow.',
       honest: 'No sandbox is perfect. We also tell you what this one does not cover.',
@@ -118,7 +119,7 @@ export default {
   },
 
   security: {
-    title: 'Security: what Prometeo protects and what it does not',
+    title: 'A sandbox for Minecraft mods: what Prometeo protects',
     description: 'How Prometeo isolates the game, which connections it asks about, what it scans and where its sandbox stops.',
     h1: 'Security without the small print',
     lead: 'A mod runs with the same rights as the game. Prometeo cuts those rights down and tells you how far that goes.',
@@ -128,7 +129,7 @@ export default {
       title: 'The layers',
       items: [
         ['Before installing', 'Downloads with a known hash are checked and only come from hosts on an allowlist. A jar that Modrinth does not host asks for confirmation. A pack carrying programs, libraries or scripts warns you before import.'],
-        ['Before playing', 'Every jar is scanned on your machine for the published samples and traces of Fractureiser. A match stops the game. Mod versions with a public exploit are flagged.'],
+        ['Before playing', 'Every jar is scanned on your machine and compared with a signed list of files named in public investigations, and with the traces of Fractureiser. On a match the game does not start: you see who reported it and can remove it. Playing anyway asks twice. Mod versions with a public exploit are flagged.'],
         ['While you play', 'The game runs isolated. It can write to its installation, but the mods folder is read only. It cannot reach your documents or your other programs.'],
         ['On the network', 'Every connection is logged with the mod that asks for it. You can allow or block per mod and destination.'],
         ['Afterwards', 'The Security tab of each version shows which protection is on, what stays open and what has been allowed.'],
@@ -146,7 +147,7 @@ export default {
       title: 'What it does not protect',
       text: 'Worth knowing before you trust it.',
       items: [
-        ['Other malware', 'The jar scan looks for Fractureiser. Other malware, or a new or obfuscated variant, can pass.'],
+        ['Other malware', 'The list only has malware that is already documented, and it is short. New, changed or obfuscated malware can pass.'],
         ['Native libraries you allow', 'They run inside the game, with everything the game can do. By default many pass without asking: known ones, signed ones, those inside a Modrinth mod and those the launcher can identify while the sandbox is complete. You can turn that off.'],
         ['What the game already sees', 'A mod allowed to talk to a server can send it that installation’s worlds or your player name.'],
         ['Keyboard and screen', 'On Linux with X11, a mod can read what you type and see the screen. On Windows, the game reading keys or the screen has not been ruled out.'],
@@ -173,8 +174,8 @@ export default {
   },
 
   creator: {
-    title: 'The Prometeo modpack creator',
-    description: 'Build a modpack, test it, find the mod that fails, see what depends on what and export it.',
+    title: 'Make Minecraft Java modpacks with Prometeo',
+    description: 'Make a modpack for Minecraft: Java Edition, test it, find the mod that breaks the game, see what depends on what and export it.',
     h1: 'From “it won’t start” to knowing why',
     lead: 'The Creator is a separate space for your own packs: add, test, fix and share.',
     test: {
@@ -204,7 +205,7 @@ export default {
   },
 
   downloads: {
-    title: 'Download Prometeo Launcher',
+    title: 'Download Prometeo Launcher for Windows and Linux',
     description: 'Prometeo Launcher for Windows and Linux. The first release is not published yet.',
     h1: 'Coming soon',
     lead: 'No version has been published yet, and we give no date. This is how it will reach each system.',
@@ -230,6 +231,7 @@ export default {
     rows: [
       ['At start', 'The public lists of game and loader versions', 'Mojang and each loader’s project'],
       ['At start', 'Whether there is a new version of the launcher (can be turned off)', 'GitHub'],
+      ['At start', 'The list of known malware', 'GitHub'],
       ['Installing or playing', 'The game files and the Java you accept', 'Mojang or the Java provider you choose'],
       ['Searching or checking content', 'Searches and file hashes, never names or your identity', 'Modrinth'],
       ['Signing in', 'Access to your account', 'Microsoft and Xbox'],

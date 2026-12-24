@@ -1,16 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Shot from '../../components/Shot.astro';
+import GuideCards from '../../components/GuideCards.astro';
 import Sandbox from '../../components/Sandbox.astro';
-import { bothLanguages } from '../../content/index.js';
+import { bothLanguages, guides } from '../../content/index.js';
 
 export const getStaticPaths = bothLanguages;
 const { t } = Astro.props;
 const h = t.home;
+const g = guides[t.lang];
 ---
-<Base t={t} page="home" title={h.title} description={h.description}>
+<Base t={t} page="home" title={h.title} description={h.description} faq={h.faq.items}>
   <section class="hero">
     <div class="wrap">
+      <p class="kicker">{h.kicker}</p>
       <h1>{h.h1[0]}<br /><em>{h.h1[1]}</em></h1>
       <p class="lead">{h.lead}</p>
       <p class="actions">
@@ -153,6 +156,16 @@ const h = t.home;
       <div>
         {h.faq.items.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="intro">
+        <h2>{g.h1}</h2>
+        <p>{g.lead}</p>
+      </div>
+      <GuideCards lang={t.lang} />
     </div>
   </section>
 

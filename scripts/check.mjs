@@ -9,7 +9,11 @@ const root = 'dist';
 const site = (process.env.SITE || 'https://prometeo-studio.github.io').replace(/\/$/, '');
 const base = `/${(process.env.BASE_PATH ?? '/').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/');
 /** Other sites a page may link to. Nothing is ever loaded from them. */
-const EXTERNAL = ['https://docs.github.com/'];
+const EXTERNAL = [
+  'https://docs.github.com/',
+  'https://research.checkpoint.com/2025/minecraft-mod-malware-stargazers/',
+  'https://github.com/trigram-mrp/fractureiser',
+];
 /** The only address a page may offer to write to. */
 const MAIL = 'mailto:prometeostudio@proton.me';
 const failures = new Set();
@@ -58,7 +62,16 @@ async function crawl(prefix, port, start) {
     }
     if (!/html|css/.test(type)) continue;
     const name = address.slice(origin.length);
-    if (/<script\b/i.test(body)) failures.add(`script in ${name}`);
+    // Data for search engines (JSON-LD) is not a script that runs, and must be whole.
+    const code = body.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (_, text) => {
+      try {
+        JSON.parse(text);
+      } catch {
+        failures.add(`broken data in ${name}`);
+      }
+      return '';
+    });
+    if (/<script\b/i.test(code)) failures.add(`script in ${name}`);
     for (const { address: next, loads } of references(type, body)) {
       if (/^https?:/.test(next)) {
         if (inSite(next)) continue;
@@ -87,8 +100,20 @@ const elsewhere = await crawl('/another/place/', 8102, ['index.html', 'es/index.
 for (const [, address] of readFileSync(join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)) {
   if (!inSite(address)) failures.add(`sitemap: ${address}`);
 }
+const shown = new Map();
 for (const path of relativePages) {
-  for (const [, address] of readFileSync(join(root, path), 'utf8').matchAll(/property="og:image" content="([^"]*)"/g)) inSite(address);
+  const text = readFileSync(join(root, path), 'utf8');
+  for (const [, address] of text.matchAll(/property="og:image" content="([^"]*)"/g)) inSite(address);
+  // What a search result shows, and is cut when it is longer.
+  const title = text.match(/<title>([^<]*)</)[1];
+  const description = text.match(/name="description" content="([^"]*)"/)[1];
+  if (title.length > 65) failures.add(`title of ${title.length} characters in ${path}`);
+  if (description.length < 70 || description.length > 170) failures.add(`description of ${description.length} characters in ${path}`);
+  if ([...text.matchAll(/<h1\b/g)].length !== 1) failures.add(`not one h1 in ${path}`);
+  for (const seen of [title, description]) {
+    if (shown.has(seen)) failures.add(`${path} and ${shown.get(seen)} share: ${seen}`);
+    shown.set(seen, path);
+  }
 }
 
 if (failures.size) {

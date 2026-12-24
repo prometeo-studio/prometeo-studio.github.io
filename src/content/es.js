@@ -4,7 +4,7 @@ export default {
   switchTo: 'English',
   og: '/og-es.png',
   skip: 'Saltar al contenido',
-  nav: { label: 'Principal', home: 'Launcher', security: 'Seguridad', creator: 'Creador', downloads: 'Descargas', privacy: 'Privacidad' },
+  nav: { label: 'Principal', home: 'Launcher', security: 'Seguridad', creator: 'Creador', guides: 'Guías', downloads: 'Descargas', privacy: 'Privacidad' },
   footer: {
     tagline: 'Un launcher no oficial de Minecraft: Java Edition para Windows y Linux que cuida tu equipo.',
     notice: 'NO ES UN PRODUCTO OFICIAL DE MINECRAFT. NO ESTÁ APROBADO POR MOJANG NI MICROSOFT, NI ASOCIADO CON ELLOS.',
@@ -15,8 +15,9 @@ export default {
   },
 
   home: {
-    title: 'Prometeo Launcher: tus mods, sin darles tu equipo',
-    description: 'Launcher no oficial de Minecraft: Java Edition para Windows y Linux. Aísla el juego en un sandbox, instala mods de Modrinth, crea modpacks y no tiene telemetría.',
+    title: 'Prometeo Launcher: launcher de mods para Minecraft Java',
+    description: 'Launcher no oficial de Minecraft: Java Edition para Windows y Linux, gratis y sin anuncios. Instala mods, Fabric, Forge y modpacks con el juego en un sandbox.',
+    kicker: 'Launcher de mods para Minecraft: Java Edition',
     h1: ['Juega con mods.', 'Sin darles tu equipo.'],
     lead: 'Prometeo instala y arranca Minecraft: Java Edition con el juego encerrado en un sandbox: los mods trabajan en su carpeta, no en tus documentos.',
     primary: 'Descargas: muy pronto',
@@ -50,7 +51,7 @@ export default {
       points: [
         ['Tus archivos, fuera', 'El juego escribe en su carpeta. Tus documentos y los datos del navegador quedan fuera de su alcance.'],
         ['La red, vigilada', 'Una dirección IP suelta, un canal típico de robo de datos o tu red local piden permiso, con el nombre del mod.'],
-        ['Fractureiser, fuera', 'Cada jar se analiza en tu equipo. Si coincide con las muestras publicadas de Fractureiser, el juego no arranca.'],
+        ['Malware conocido, avisado', 'Cada jar se analiza en tu equipo y se compara con una lista firmada de malware documentado. Si coincide, el juego no arranca y te ofrece quitarlo.'],
       ],
       questionAlt: 'Aviso del launcher: un mod quiere conectarse a discord.com, con riesgo crítico y los botones Bloquear, Permitir una vez y Permitir siempre.',
       honest: 'Ningún sandbox es infalible. Contamos también lo que no protege.',
@@ -118,7 +119,7 @@ export default {
   },
 
   security: {
-    title: 'Seguridad: qué protege Prometeo y qué no',
+    title: 'Sandbox para mods de Minecraft: qué protege Prometeo',
     description: 'Cómo aísla Prometeo el juego, qué conexiones pregunta, qué analiza y qué límites tiene su sandbox.',
     h1: 'Seguridad sin letra pequeña',
     lead: 'Un mod corre con los mismos permisos que el juego. Prometeo recorta esos permisos y te dice hasta dónde llega.',
@@ -128,7 +129,7 @@ export default {
       title: 'Las capas',
       items: [
         ['Antes de instalar', 'Las descargas con huella conocida se comprueban y solo vienen de servidores de una lista permitida. Un jar que no está en Modrinth pide confirmación. Un paquete con programas, bibliotecas o scripts avisa antes de importarse.'],
-        ['Antes de jugar', 'Cada jar se analiza en tu equipo en busca de las muestras y rastros publicados de Fractureiser. Si hay una coincidencia, no se juega. Las versiones de mods con un fallo público explotable se avisan.'],
+        ['Antes de jugar', 'Cada jar se analiza en tu equipo y se compara con una lista firmada de archivos denunciados en investigaciones públicas y con los rastros de Fractureiser. Si hay una coincidencia, el juego no arranca: ves quién lo denunció y puedes quitarlo. Jugar igualmente pide dos confirmaciones. Las versiones de mods con un fallo público explotable se avisan.'],
         ['Mientras juegas', 'El juego corre aislado. Puede escribir en su instalación, pero la carpeta de mods es de solo lectura. No alcanza tus documentos ni los otros programas.'],
         ['En la red', 'Cada conexión queda registrada con el mod que la pide. Puedes permitir o bloquear por mod y destino.'],
         ['Después', 'La pestaña Seguridad de cada versión enseña qué protección está activa, qué queda abierto y qué se ha permitido.'],
@@ -146,7 +147,7 @@ export default {
       title: 'Lo que no protege',
       text: 'Conviene saberlo antes de confiar.',
       items: [
-        ['Otro malware', 'El análisis de los jar busca Fractureiser. Otro malware, o una variante nueva u ofuscada, puede pasar.'],
+        ['Otro malware', 'La lista solo tiene malware ya documentado, y es corta. Uno nuevo, cambiado u ofuscado puede pasar.'],
         ['Las bibliotecas nativas que permites', 'Se ejecutan dentro del juego, con todo lo que el juego puede hacer. De serie, muchas pasan sin preguntar: las conocidas, las firmadas, las que vienen en un mod de Modrinth y las que el launcher identifica con el sandbox completo. Se puede desactivar.'],
         ['Lo que el juego ya ve', 'Un mod con permiso para hablar con un servidor puede enviarle tus mundos de esa instalación o tu nombre de jugador.'],
         ['Teclado y pantalla', 'En Linux con X11, un mod puede leer lo que tecleas y ver la pantalla. En Windows no está descartado que el juego lea teclas o la pantalla.'],
@@ -173,8 +174,8 @@ export default {
   },
 
   creator: {
-    title: 'Creador de modpacks de Prometeo',
-    description: 'Monta un modpack, pruébalo, encuentra el mod que falla, mira de qué depende cada uno y expórtalo.',
+    title: 'Crear modpacks de Minecraft Java con Prometeo',
+    description: 'Crea un modpack para Minecraft: Java Edition, pruébalo, encuentra el mod que rompe el juego, mira de qué depende cada uno y expórtalo.',
     h1: 'De «no arranca» a saber por qué',
     lead: 'El Creador es un espacio aparte para tus propios paquetes: añadir, probar, arreglar y compartir.',
     test: {
@@ -204,7 +205,7 @@ export default {
   },
 
   downloads: {
-    title: 'Descargas de Prometeo Launcher',
+    title: 'Descargar Prometeo Launcher para Windows y Linux',
     description: 'Prometeo Launcher para Windows y Linux. La primera versión aún no está publicada.',
     h1: 'Muy pronto',
     lead: 'Aún no hay ninguna versión publicada, y no damos fecha. Así llegará a cada sistema.',
@@ -230,6 +231,7 @@ export default {
     rows: [
       ['Al arrancar', 'Las listas públicas de versiones del juego y de los loaders', 'Mojang y los proyectos de cada loader'],
       ['Al arrancar', 'Si hay una versión nueva del launcher (se puede desactivar)', 'GitHub'],
+      ['Al arrancar', 'La lista de malware conocido', 'GitHub'],
       ['Al instalar o jugar', 'Los archivos del juego y el Java que aceptes', 'Mojang o el proveedor de Java que elijas'],
       ['Al buscar o revisar contenido', 'Búsquedas y huellas de archivos, nunca nombres ni tu identidad', 'Modrinth'],
       ['Al iniciar sesión', 'El acceso a tu cuenta', 'Microsoft y Xbox'],

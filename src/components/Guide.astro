@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import GuideCards from './GuideCards.astro';
+import { guidePath, guides, languages } from '../content/index.js';
+
+/** One guide, in the language it is written in. */
+const { lang, guide } = Astro.props;
+const t = languages[lang];
+const g = guides[lang];
+---
+<Base t={t} page="guides" guide={guide.id} title={guide.title} description={guide.description} faq={guide.faq} article="2026-12-24">
+  <section class="head">
+    <div class="wrap">
+      <p class="eyebrow"><a href={`/${guidePath(lang)}`}>{g.title}</a></p>
+      <h1 class="long">{guide.title}</h1>
+      <p class="lead">{guide.lead}</p>
+      <p class="quiet dated">{g.updated}</p>
+    </div>
+  </section>
+  <section class="flush">
+    <article class="wrap prose">
+      {guide.sections.map((section) => (
+        <section>
+          <h2>{section.title}</h2>
+          {section.rows && (
+            <table>
+              <thead><tr>{section.head.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
+              <tbody>
+                {section.rows.map(([first, ...rest]) => (
+                  <tr><th scope="row">{first}</th>{rest.map((cell, i) => <td data-label={section.head[i + 1]}>{cell}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {section.body?.map((part) => (Array.isArray(part) ? <ul>{part.map((item) => <li>{item}</li>)}</ul> : <p>{part}</p>))}
+        </section>
+      ))}
+      <section>
+        <h2>{t.home.faq.title}</h2>
+        {guide.faq.map(([question, answer]) => (<h3>{question}</h3><p>{answer}</p>))}
+      </section>
+      {guide.sources && (
+        <section>
+          <h2>{g.sources}</h2>
+          <ul>{guide.sources.map(([name, address]) => <li><a href={address}>{name}</a></li>)}</ul>
+        </section>
+      )}
+    </article>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>{g.cta.title}</h2>
+      <p class="lead">{g.cta.text}</p>
+      <p class="actions"><a class="btn" href={t.path}>{g.cta.button}</a></p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>{g.more}</h2>
+      <GuideCards lang={lang} except={guide.id} />
+    </div>
+  </section>
+</Base>
