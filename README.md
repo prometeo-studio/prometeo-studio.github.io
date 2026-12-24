@@ -1,3 +1,5 @@
+<img src="public/logo.svg" width="96" alt="Prometeo Studio">
+
 # Prometeo Studio website
 
 The static site of Prometeo Launcher, built with [Astro](https://astro.build) for GitHub Pages. What it publishes is

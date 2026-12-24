@@ -15,7 +15,7 @@ header {{ display: flex; align-items: center; justify-content: center; gap: 14px
 h1 {{ margin: 18px 0 30px; font-size: 62px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 850; }}
 em {{ font-style: normal; color: #ff9f5e; display: block; }}
 .shot {{ width: 880px; border-radius: 12px; outline: 1px solid #4a3d33; box-shadow: 0 30px 70px #000c; }}
-</style><header><img src="{root}/public/logo.svg" width="46" height="46">Prometeo</header>
+</style><header><img src="{root}/public/logo.svg" width="48" height="48">Prometeo</header>
 <h1>{first}<em>{second}</em></h1><img class="shot" src="{root}/src/assets/shots/{language}/versions.webp">"""
 
 with sync_playwright() as playwright:
