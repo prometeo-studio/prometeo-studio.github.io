@@ -1,0 +1,98 @@
+// Serves dist/ in the folder it was built for (BASE_PATH) and, again, in another one, follows every link, image and font
+// from the first pages and fails on anything that does not answer. Also checks that the pages ask nothing of other sites,
+// run no script and that the absolute addresses (canonical, hreflang, sharing image, sitemap) name files that exist.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { serve } from './serve.mjs';
+
+const root = 'dist';
+const site = (process.env.SITE || 'https://prometeo-studio.github.io').replace(/\/$/, '');
+const base = `/${(process.env.BASE_PATH ?? '/').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/');
+/** Other sites a page may link to. Nothing is ever loaded from them. */
+const EXTERNAL = ['https://docs.github.com/'];
+/** The only address a page may offer to write to. */
+const MAIL = 'mailto:prometeostudio@proton.me';
+const failures = new Set();
+
+const pages = (folder) =>
+  readdirSync(folder, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory() ? pages(join(folder, entry.name)) : entry.name.endsWith('.html') ? [join(folder, entry.name)] : []
+  );
+
+function references(type, text) {
+  if (type.includes('css')) return [...text.matchAll(/url\(["']?([^)"']+)["']?\)/g)].map((m) => ({ address: m[1], loads: true }));
+  const found = [];
+  for (const [, element, attributes] of text.matchAll(/<([a-z]+)\b([^>]*)>/g)) {
+    for (const [, name, value] of attributes.matchAll(/\b(href|src|srcset)="([^"]*)"/g)) {
+      const loads = name !== 'href' || (element === 'link' && !/rel="(canonical|alternate)"/.test(attributes));
+      const list = name === 'srcset' ? value.split(',').map((entry) => entry.trim().split(/\s+/)[0]) : [value];
+      for (const address of list) found.push({ address, loads });
+    }
+  }
+  return found;
+}
+
+function inSite(address) {
+  if (!address.startsWith(site)) return false;
+  const path = address.slice(site.length + 1);
+  if (!existsSync(join(root, path.endsWith('/') || !path ? `${path}index.html` : path))) failures.add(`missing: ${address}`);
+  return true;
+}
+
+async function crawl(prefix, port, start) {
+  const server = await serve(root, port, prefix);
+  const origin = `http://127.0.0.1:${port}`;
+  const seen = new Set();
+  const queue = start.map((path) => ({ url: `${origin}${prefix}${path}`, from: 'start' }));
+  while (queue.length) {
+    const { url, from } = queue.pop();
+    const address = url.split('#')[0];
+    if (seen.has(address)) continue;
+    seen.add(address);
+    const response = await fetch(address);
+    const type = response.headers.get('content-type');
+    const body = await response.text();
+    if (!response.ok) {
+      failures.add(`${response.status} ${address.slice(origin.length)} (from ${from})`);
+      continue;
+    }
+    if (!/html|css/.test(type)) continue;
+    const name = address.slice(origin.length);
+    if (/<script\b/i.test(body)) failures.add(`script in ${name}`);
+    for (const { address: next, loads } of references(type, body)) {
+      if (/^https?:/.test(next)) {
+        if (inSite(next)) continue;
+        if (loads || !EXTERNAL.some((allowed) => next.startsWith(allowed))) failures.add(`other site: ${next} in ${name}`);
+      } else if (next.startsWith('mailto:')) {
+        if (next !== MAIL) failures.add(`another address: ${next} in ${name}`);
+      } else if (!next.startsWith('data:')) {
+        const target = new URL(next, address);
+        const hash = target.hash.slice(1);
+        const page = next.startsWith('#') ? body : null;
+        if (page && hash && !page.includes(`id="${hash}"`)) failures.add(`no #${hash} in ${name}`);
+        // Opened from disk, a link to a folder shows its list of files.
+        if (target.pathname.endsWith('/')) failures.add(`link to a folder: ${next} in ${name}`);
+        queue.push({ url: target.href, from: name });
+      }
+    }
+  }
+  server.close();
+  return seen.size;
+}
+
+const all = pages(root).map((file) => file.slice(root.length + 1));
+const relativePages = all.filter((path) => path !== '404.html');
+const published = await crawl(base, 8101, [...relativePages, '404.html', 'sitemap.xml', 'robots.txt']);
+const elsewhere = await crawl('/another/place/', 8102, ['index.html', 'es/index.html']);
+for (const [, address] of readFileSync(join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)) {
+  if (!inSite(address)) failures.add(`sitemap: ${address}`);
+}
+for (const path of relativePages) {
+  for (const [, address] of readFileSync(join(root, path), 'utf8').matchAll(/property="og:image" content="([^"]*)"/g)) inSite(address);
+}
+
+if (failures.size) {
+  console.error([...failures].join('\n'));
+  process.exit(1);
+}
+console.log(`${base}: ${relativePages.length + 1} pages, ${published} addresses; in another folder ${elsewhere}; no broken link`);

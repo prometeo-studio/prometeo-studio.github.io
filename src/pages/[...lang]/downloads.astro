@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { bothLanguages } from '../../content/index.js';
+
+export const getStaticPaths = bothLanguages;
+const { t } = Astro.props;
+const d = t.downloads;
+---
+<Base t={t} page="downloads" title={d.title} description={d.description}>
+  <section class="head">
+    <div class="wrap">
+      <h1>{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+    </div>
+  </section>
+  <section class="flush">
+    <div class="wrap">
+      <div class="systems">
+        {d.cards.map(([system, file, points]) => (
+          <div>
+            <h2>{system}</h2>
+            <p class="file">{file}</p>
+            <p class="soon">{d.soon}</p>
+            <ul class="ticks">{points.map((point) => <li>{point}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>{d.needs.title}</h2>
+        <ul class="ticks">{d.needs.items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div>
+        <h2>{d.verify.title}</h2>
+        <p>{d.verify.text}</p>
+      </div>
+    </div>
+  </section>
+</Base>

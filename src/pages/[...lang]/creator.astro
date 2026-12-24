@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+import { bothLanguages } from '../../content/index.js';
+
+export const getStaticPaths = bothLanguages;
+const { t } = Astro.props;
+const c = t.creator;
+---
+<Base t={t} page="creator" title={c.title} description={c.description}>
+  <section class="head">
+    <div class="wrap">
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+    </div>
+  </section>
+  <section class="flush">
+    <div class="wrap">
+      <div class="intro">
+        <h2>{c.test.title}</h2>
+        <p>{c.test.text}</p>
+      </div>
+      <div class="stage only-wide"><Shot t={t} name="test" alt={c.test.alt} eager /></div>
+      <div class="only-narrow"><Shot t={t} name="test-card" alt={c.test.alt} kind="panel" /></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="intro">
+        <h2>{c.halving.title}</h2>
+        <p>{c.halving.text}</p>
+      </div>
+      <ol class="halving">
+        {c.halving.steps.map((step, i) => <li style={`--frac:${i === c.halving.steps.length - 1 ? 0 : 1 / 2 ** i}`}><span>{step}</span></li>)}
+      </ol>
+      <p class="quiet">{c.halving.note}</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="intro">
+        <h2>{c.graph.title}</h2>
+        <p>{c.graph.text}</p>
+      </div>
+      <Shot t={t} name="graph" alt={c.graph.alt} widths={[640, 960, 1440, 2560]} kind="graph" />
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>{c.export.title}</h2>
+      <dl class="columns">
+        {c.export.items.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+</Base>

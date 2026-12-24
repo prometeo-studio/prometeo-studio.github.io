@@ -1,0 +1,34 @@
+---
+import '../styles/site.css';
+import { languages } from '../content/index.js';
+
+const texts = [
+  [languages.en, 'This page does not exist', 'Go to the home page'],
+  [languages.es, 'Esta página no existe', 'Ir al inicio'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 | Prometeo</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="closing lost">
+      <div class="wrap">
+        <img src="/logo.svg" alt="" width="88" height="88" />
+        <p class="eyebrow">404</p>
+        {texts.map(([t, title, button]) => (
+          <div lang={t.lang}>
+            <h1>{title}</h1>
+            <p class="actions"><a class="btn" href={t.path}>{button}</a></p>
+          </div>
+        ))}
+      </div>
+    </main>
+  </body>
+</html>

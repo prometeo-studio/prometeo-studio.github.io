@@ -1,0 +1,79 @@
+---
+import { EMAIL, languages } from '../content/index.js';
+import '../styles/site.css';
+
+const { t, page, title, description } = Astro.props;
+const other = t.lang === 'en' ? languages.es : languages.en;
+const slug = page === 'home' ? '' : `${page}/`;
+const absolute = (path) => new URL(path, Astro.site).href;
+const links = [
+  ['home', ''],
+  ['security', 'security/'],
+  ['creator', 'creator/'],
+  ['downloads', 'downloads/'],
+  ['privacy', 'privacy/'],
+];
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href={absolute(`${t.path.slice(1)}${slug}`)} />
+    <link rel="alternate" hreflang="en" href={absolute(slug)} />
+    <link rel="alternate" hreflang="es" href={absolute(`es/${slug}`)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(slug)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(`${t.path.slice(1)}${slug}`)} />
+    <meta property="og:image" content={absolute(t.og.slice(1))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body data-page={page}>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href={t.path}>
+          <img src="/logo.svg" alt="" width="34" height="34" />
+          <span>Prometeo</span>
+        </a>
+        <nav aria-label={t.nav.label}>
+          {links.map(([key, path]) => (
+            <a href={`${t.path}${path}`} aria-current={key === page ? 'page' : undefined}>{t.nav[key]}</a>
+          ))}
+        </nav>
+        <a class="lang" href={`${other.path}${slug}`} hreflang={other.lang} lang={other.lang}>{t.switchTo}</a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="bottom">
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a class="brand" href={t.path}>
+              <img src="/logo.svg" alt="" width="34" height="34" />
+              <span>Prometeo</span>
+            </a>
+            <p>{t.footer.tagline}</p>
+          </div>
+          <nav aria-label={t.nav.label}>
+            {links.map(([key, path]) => <a href={`${t.path}${path}`}>{t.nav[key]}</a>)}
+          </nav>
+        </div>
+        <p class="contact">{t.footer.contact}: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p class="legal">{t.footer.notice}</p>
+        <p class="legal">{t.footer.rights} {t.footer.fonts}</p>
+      </div>
+    </footer>
+  </body>
+</html>

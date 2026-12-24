@@ -1,0 +1,12 @@
+{
+  "name": "prometeo-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node scripts/relative.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  }
+}

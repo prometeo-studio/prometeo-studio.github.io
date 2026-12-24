@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+import Sandbox from '../../components/Sandbox.astro';
+import { bothLanguages } from '../../content/index.js';
+
+export const getStaticPaths = bothLanguages;
+const { t } = Astro.props;
+const h = t.home;
+---
+<Base t={t} page="home" title={h.title} description={h.description}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{h.h1[0]}<br /><em>{h.h1[1]}</em></h1>
+      <p class="lead">{h.lead}</p>
+      <p class="actions">
+        <a class="btn" href={`${t.path}downloads/`}>{h.primary}</a>
+        <a class="btn alt" href={`${t.path}security/`}>{h.secondary}</a>
+      </p>
+      <ul class="facts">{h.facts.map((fact) => <li>{fact}</li>)}</ul>
+      <div class="stage"><Shot t={t} name="versions" alt={h.heroAlt} eager /></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>{h.java.title}</h2>
+        <p>{h.java.text}</p>
+        <ul class="ticks">{h.java.points.map((point) => <li>{point}</li>)}</ul>
+      </div>
+      <Shot t={t} name="java" alt={h.java.alt} kind="dialog" widths={[480, 720, 1040]} sizes="(min-width: 60rem) 520px, 94vw" />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <ul class="loaders">{h.loaders.names.map((name) => <li>{name}</li>)}</ul>
+      <div class="intro">
+        <h2>{h.loaders.title}</h2>
+        <p>{h.loaders.text}</p>
+      </div>
+      <dl class="columns">
+        {h.loaders.points.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">{h.mods.eyebrow}</p>
+        <h2>{h.mods.title}</h2>
+        <p>{h.mods.text}</p>
+      </div>
+      <Shot t={t} name="browse" alt={h.mods.browseAlt} />
+      <div class="split flip">
+        <div>
+          <h3>{h.mods.listTitle}</h3>
+          <p>{h.mods.listText}</p>
+          <p class="quiet">{h.mods.more}</p>
+        </div>
+        <Shot t={t} name="content" alt={h.mods.listAlt} kind="detail" widths={[960, 1440, 2240]} sizes="(min-width: 60rem) 860px, 130vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">{h.sandbox.eyebrow}</p>
+        <h2>{h.sandbox.title}</h2>
+        <p>{h.sandbox.text}</p>
+      </div>
+      <Sandbox t={t} />
+      <div class="split">
+        <dl class="stack">
+          {h.sandbox.points.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
+        </dl>
+        <Shot t={t} name="question" alt={h.sandbox.questionAlt} kind="dialog" widths={[480, 720, 1040]} sizes="(min-width: 60rem) 520px, 94vw" />
+      </div>
+      <p class="honest">{h.sandbox.honest} <a href={`${t.path}security/`}>{h.sandbox.link}</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">{h.creator.eyebrow}</p>
+        <h2>{h.creator.title}</h2>
+        <p>{h.creator.text}</p>
+        <p><a class="more" href={`${t.path}creator/`}>{h.creator.link}</a></p>
+      </div>
+      <Shot t={t} name="test-card" alt={h.creator.testAlt} kind="panel" />
+      <Shot t={t} name="graph" alt={t.creator.graph.alt} widths={[640, 960, 1440, 2560]} kind="graph" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">{h.worlds.eyebrow}</p>
+        <h2>{h.worlds.title}</h2>
+        <p>{h.worlds.text}</p>
+      </div>
+      <Shot t={t} name="worlds" alt={h.worlds.alt} />
+      <dl class="columns">
+        {h.worlds.points.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap looks">
+      <div class="intro">
+        <h2>{h.looks.title}</h2>
+        <p>{h.looks.text}</p>
+      </div>
+      <fieldset>
+        <legend class="sr">{h.looks.label}</legend>
+        {h.looks.palettes.map(([key, name], i) => (
+          <Fragment>
+            <input type="radio" name="palette" id={`pal-${key}`} checked={i === 1} />
+            <label for={`pal-${key}`} class={`sw-${key}`}>{name}</label>
+          </Fragment>
+        ))}
+        <div class="frames">
+          {h.looks.palettes.map(([key, name]) => (
+            <div class={`frame-${key}`}><Shot t={t} name={`palette-${key}`} alt={`${h.looks.alt} ${name}.`} /></div>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="center">{h.privacy.title}</h2>
+      <div class="statements">
+        {h.privacy.points.map(([term, text]) => <div><h3>{term}</h3><p>{text}</p></div>)}
+      </div>
+      <p class="center"><a class="more" href={`${t.path}privacy/`}>{h.privacy.link}</a></p>
+      <div class="platforms">
+        <h2>{h.platforms.title}</h2>
+        {h.platforms.items.map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <h2>{h.faq.title}</h2>
+      <div>
+        {h.faq.items.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <img src="/logo.svg" alt="" width="72" height="72" />
+      <h2>{h.closing.title}</h2>
+      <p>{h.closing.text}</p>
+      <p class="actions"><a class="btn" href={`${t.path}downloads/`}>{h.closing.button}</a></p>
+    </div>
+  </section>
+</Base>

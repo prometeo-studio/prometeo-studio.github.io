@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { bothLanguages, EMAIL } from '../../content/index.js';
+
+export const getStaticPaths = bothLanguages;
+const { t } = Astro.props;
+const p = t.privacy;
+---
+<Base t={t} page="privacy" title={p.title} description={p.description}>
+  <section class="head">
+    <div class="wrap">
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </section>
+  <section class="flush">
+    <div class="wrap">
+      <table>
+        <thead><tr>{p.head.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
+        <tbody>
+          {p.rows.map(([when, what, who]) => (
+            <tr><th scope="row">{when}</th><td data-label={p.head[1]}>{what}</td><td data-label={p.head[2]}>{who}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="after">{p.after}</p>
+      <h2 class="next">{p.contact.title}</h2>
+      <p>{p.contact.text} <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>{p.site.title}</h2>
+        <p>{p.site.text}</p>
+        <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">{p.site.link}</a></p>
+      </div>
+      <div>
+        <h2>{p.licence.title}</h2>
+        <p>{p.licence.text}</p>
+        <ul class="ticks">{p.licence.items.map((item) => <li>{item}</li>)}</ul>
+        <p class="spaced"><a href="/LICENSE.txt">{p.licence.link}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

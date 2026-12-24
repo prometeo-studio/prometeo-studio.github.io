@@ -1,0 +1,85 @@
+---
+/** The game inside its sandbox: what it reaches, what it does not, and the launcher as the only way out. */
+const { t } = Astro.props;
+const s =
+  t.lang === 'es'
+    ? {
+        title: 'Esquema del sandbox: el juego escribe en su carpeta, no llega a tus archivos y solo sale a la red a través del launcher.',
+        yours: 'Tu equipo', docs: 'Documentos', browser: 'Contraseñas del navegador', keys: 'Claves SSH', apps: 'Otros programas',
+        blocked: 'Sin acceso', box: 'Sandbox', game: 'Juego y mods', folder: 'Su carpeta', mods: 'Carpeta mods: solo lectura',
+        gate: 'Prometeo', ask: 'decide por dónde sale', net: 'Internet', ok: 'Mojang, Microsoft y Modrinth', plain: 'Nombres normales: pasan y se anotan', asks: 'Lo sospechoso: te pregunta',
+      }
+    : {
+        title: 'Sandbox diagram: the game writes to its own folder, cannot reach your files and only gets to the network through the launcher.',
+        yours: 'Your computer', docs: 'Documents', browser: 'Browser passwords', keys: 'SSH keys', apps: 'Other programs',
+        blocked: 'No access', box: 'Sandbox', game: 'Game and mods', folder: 'Its own folder', mods: 'Mods folder: read only',
+        gate: 'Prometeo', ask: 'decides what gets out', net: 'Internet', ok: 'Mojang, Microsoft and Modrinth', plain: 'Ordinary names: pass and are logged', asks: 'Anything suspicious: it asks',
+      };
+const files = [s.docs, s.browser, s.keys, s.apps];
+---
+<figure class="diagram">
+  <svg class="wide" viewBox="0 0 1120 448" role="img" aria-label={s.title}>
+    <text class="d-label" x="24" y="44">{s.yours}</text>
+    {files.map((name, i) => (
+      <g>
+        <rect class="d-file" x="16" y={68 + i * 78} width="272" height="58" rx="12" />
+        <text class="d-text" x="34" y={104 + i * 78}>{name}</text>
+      </g>
+    ))}
+    <text class="d-bad" x="24" y="404">{s.blocked}</text>
+    <path class="d-cut" d="M300 97H344M300 175H344M300 253H344M300 331H344" />
+    <path class="d-cross" d="M312 87l20 20m0-20l-20 20M312 165l20 20m0-20l-20 20M312 243l20 20m0-20l-20 20M312 321l20 20m0-20l-20 20" />
+    <rect class="d-box" x="356" y="24" width="360" height="392" rx="24" />
+    <text class="d-accent" x="384" y="62">{s.box}</text>
+    <rect class="d-game" x="388" y="94" width="296" height="108" rx="16" />
+    <text class="d-big" x="536" y="156" text-anchor="middle">{s.game}</text>
+    <path class="d-line" d="M536 202V250" />
+    <rect class="d-file" x="388" y="250" width="296" height="62" rx="12" />
+    <text class="d-text" x="536" y="288" text-anchor="middle">{s.folder}</text>
+    <rect class="d-file" x="388" y="326" width="296" height="62" rx="12" />
+    <text class="d-text" x="536" y="364" text-anchor="middle">{s.mods}</text>
+    <path class="d-line" d="M684 148H772" />
+    <rect class="d-gate" x="772" y="96" width="324" height="104" rx="16" />
+    <text class="d-on" x="934" y="142" text-anchor="middle">{s.gate}</text>
+    <text class="d-on-small" x="934" y="174" text-anchor="middle">{s.ask}</text>
+    <path class="d-line" d="M934 200V250" />
+    <text class="d-label" x="772" y="274">{s.net}</text>
+    <rect class="d-ok" x="772" y="288" width="324" height="40" rx="12" />
+    <text class="d-small" x="934" y="314" text-anchor="middle">{s.ok}</text>
+    <rect class="d-ok" x="772" y="336" width="324" height="40" rx="12" />
+    <text class="d-small" x="934" y="362" text-anchor="middle">{s.plain}</text>
+    <rect class="d-ask" x="772" y="384" width="324" height="40" rx="12" />
+    <text class="d-small" x="934" y="410" text-anchor="middle">{s.asks}</text>
+  </svg>
+  <svg class="narrow" viewBox="0 0 360 838" role="img" aria-label={s.title}>
+    <rect class="d-box" x="8" y="8" width="344" height="340" rx="22" />
+    <text class="d-accent" x="32" y="46">{s.box}</text>
+    <rect class="d-game" x="32" y="66" width="296" height="90" rx="16" />
+    <text class="d-big" x="180" y="119" text-anchor="middle">{s.game}</text>
+    <path class="d-line" d="M180 156V188" />
+    <rect class="d-file" x="32" y="188" width="296" height="62" rx="12" />
+    <text class="d-text" x="180" y="226" text-anchor="middle">{s.folder}</text>
+    <rect class="d-file" x="32" y="264" width="296" height="62" rx="12" />
+    <text class="d-text" x="180" y="302" text-anchor="middle">{s.mods}</text>
+    <path class="d-line" d="M180 348V376" />
+    <rect class="d-gate" x="32" y="376" width="296" height="86" rx="16" />
+    <text class="d-on" x="180" y="414" text-anchor="middle">{s.gate}</text>
+    <text class="d-on-small" x="180" y="443" text-anchor="middle">{s.ask}</text>
+    <path class="d-line" d="M180 462V484" />
+    <rect class="d-ok" x="16" y="484" width="328" height="48" rx="12" />
+    <text class="d-small" x="180" y="514" text-anchor="middle">{s.ok}</text>
+    <rect class="d-ok" x="16" y="542" width="328" height="48" rx="12" />
+    <text class="d-small" x="180" y="572" text-anchor="middle">{s.plain}</text>
+    <rect class="d-ask" x="16" y="600" width="328" height="48" rx="12" />
+    <text class="d-small" x="180" y="630" text-anchor="middle">{s.asks}</text>
+    <text class="d-label" x="16" y="694">{s.yours}</text>
+    <text class="d-bad" x="344" y="694" text-anchor="end">{s.blocked}</text>
+    {files.map((name, i) => (
+      <g>
+        <rect class="d-file blocked" x="16" y={708 + i * 32} width="328" height="27" rx="8" />
+        <text class="d-small" x="30" y={727 + i * 32}>{name}</text>
+        <path class="d-cross" d={`M318 ${716 + i * 32}l11 11m0-11l-11 11`} />
+      </g>
+    ))}
+  </svg>
+</figure>

@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+import Sandbox from '../../components/Sandbox.astro';
+import { bothLanguages } from '../../content/index.js';
+
+export const getStaticPaths = bothLanguages;
+const { t } = Astro.props;
+const s = t.security;
+---
+<Base t={t} page="security" title={s.title} description={s.description}>
+  <section class="head">
+    <div class="wrap">
+      <h1>{s.h1}</h1>
+      <p class="lead">{s.lead}</p>
+    </div>
+  </section>
+  <section class="band deep">
+    <div class="wrap">
+      <div class="intro">
+        <h2>{s.diagramTitle}</h2>
+        <p>{s.diagramText}</p>
+      </div>
+      <Sandbox t={t} />
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>{s.layers.title}</h2>
+      <ol class="timeline">
+        {s.layers.items.map(([term, text]) => <li><h3>{term}</h3><p>{text}</p></li>)}
+      </ol>
+      <div class="intro">
+        <h2>{s.shieldTitle}</h2>
+        <p>{s.shieldText}</p>
+      </div>
+      <Shot t={t} name="security" alt={s.shieldAlt} />
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>{s.network.title}</h2>
+        <p>{s.network.text}</p>
+      </div>
+      <Shot t={t} name="question" alt={s.network.alt} kind="dialog" widths={[480, 720, 1040]} sizes="(min-width: 60rem) 520px, 94vw" />
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="intro">
+        <h2>{s.limits.title}</h2>
+        <p>{s.limits.text}</p>
+      </div>
+      <dl class="ledger">
+        {s.limits.items.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
+      </dl>
+      <div class="caution">
+        <h3>{s.maturity.title}</h3>
+        <p>{s.maturity.text}</p>
+      </div>
+      <h2>{s.support.title}</h2>
+      <table>
+        <thead><tr>{s.support.head.map((cell) => cell ? <th scope="col">{cell}</th> : <td></td>)}</tr></thead>
+        <tbody>
+          {s.support.rows.map(([name, linux, windows]) => (
+            <tr><th scope="row">{name}</th><td data-label={s.support.head[1]}>{linux}</td><td data-label={s.support.head[2]}>{windows}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

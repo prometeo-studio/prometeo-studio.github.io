@@ -1,0 +1,24 @@
+---
+import { getImage } from 'astro:assets';
+
+/** A screenshot of the app in the page's language, served in the sizes the page draws it at. */
+const { t, name, alt, widths = [640, 960, 1440, 2240], sizes = '(min-width: 75rem) 1120px, (min-width: 40rem) 94vw, 120vw', eager = false, kind = 'window' } = Astro.props;
+const shots = import.meta.glob('../assets/shots/*/*.webp', { eager: true });
+const source = shots[`../assets/shots/${t.lang}/${name}.webp`]?.default;
+if (!source) throw new Error(`No screenshot ${t.lang}/${name}: run make shots`);
+const usable = [...new Set(widths.map((width) => Math.min(width, source.width)))];
+const image = await getImage({ src: source, widths: usable, sizes, format: 'webp', quality: 86 });
+---
+<div class:list={['shot', kind]}>
+  <img
+    src={image.src}
+    srcset={image.srcSet.attribute}
+    sizes={sizes}
+    alt={alt}
+    width={source.width}
+    height={source.height}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
+</div>
