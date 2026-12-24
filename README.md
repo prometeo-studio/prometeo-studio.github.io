@@ -1,6 +1,9 @@
-<img src="public/logo.svg" width="96" alt="Prometeo Studio">
+![Prometeo Studio](brand/prometeo-studio-social.png)
 
 # Prometeo Studio website
+
+**Prometeo is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft. Prometeo Studio makes
+it and is responsible for it: <prometeostudio@proton.me>.**
 
 The static site of Prometeo Launcher, built with [Astro](https://astro.build) for GitHub Pages. What it publishes is
 HTML, CSS, fonts and pictures: no script runs in the browser, there is no analytics and nothing is loaded from other

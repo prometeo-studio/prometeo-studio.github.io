@@ -6,16 +6,17 @@ export default {
   skip: 'Skip to content',
   nav: { label: 'Main', home: 'Launcher', security: 'Security', creator: 'Creator', downloads: 'Downloads', privacy: 'Privacy' },
   footer: {
-    tagline: 'A Minecraft: Java Edition launcher for Windows and Linux that looks after your computer.',
-    notice: 'Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of its owners.',
-    rights: '© 2026 The Prometeo Authors. PolyForm Strict 1.0.0 licence.',
+    tagline: 'An unofficial Minecraft: Java Edition launcher for Windows and Linux that looks after your computer.',
+    notice: 'NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.',
+    maker: 'Prometeo Studio makes Prometeo and is responsible for it and for this website.',
+    rights: '© 2026 Prometeo Studio. PolyForm Strict 1.0.0 licence.',
     contact: 'Contact',
     fonts: 'Figtree typeface, SIL Open Font License.',
   },
 
   home: {
     title: 'Prometeo Launcher: run mods without handing over your PC',
-    description: 'A Minecraft: Java Edition launcher for Windows and Linux. It sandboxes the game, installs mods from Modrinth, builds modpacks and has no telemetry.',
+    description: 'An unofficial Minecraft: Java Edition launcher for Windows and Linux. It sandboxes the game, installs mods from Modrinth, builds modpacks and has no telemetry.',
     h1: ['Run the mods.', 'Keep your computer.'],
     lead: 'Prometeo installs and starts Minecraft: Java Edition with the game inside a sandbox, so mods work in their own folder and not in your documents.',
     primary: 'Downloads: coming soon',
@@ -233,8 +234,8 @@ export default {
       ['Searching or checking content', 'Searches and file hashes, never names or your identity', 'Modrinth'],
       ['Signing in', 'Access to your account', 'Microsoft and Xbox'],
     ],
-    after: 'Offline mode blocks everything you did not ask for. The launcher uses a common HTTP client name, and the game it starts sends no telemetry.',
-    contact: { title: 'Contact', text: 'To write to the project:' },
+    after: 'Offline mode blocks everything you did not ask for. The launcher says it is Prometeo, with its version and the address of this website, and never who you are. The game it starts sends no telemetry.',
+    contact: { title: 'Who makes it, and contact', text: 'Prometeo Studio makes Prometeo and is responsible for it. To write to us:' },
     site: {
       title: 'This website',
       text: 'It is static: no analytics, no cookies, no scripts, and nothing loaded from other sites. It is hosted on GitHub Pages, and GitHub logs the IP address of each visitor.',

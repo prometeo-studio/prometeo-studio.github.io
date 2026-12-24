@@ -6,16 +6,17 @@ export default {
   skip: 'Saltar al contenido',
   nav: { label: 'Principal', home: 'Launcher', security: 'Seguridad', creator: 'Creador', downloads: 'Descargas', privacy: 'Privacidad' },
   footer: {
-    tagline: 'Un launcher de Minecraft: Java Edition para Windows y Linux que cuida tu equipo.',
-    notice: 'Producto no oficial de Minecraft. No está aprobado por Mojang ni por Microsoft, ni asociado con ellos. Minecraft es una marca de sus propietarios.',
-    rights: '© 2026 The Prometeo Authors. Licencia PolyForm Strict 1.0.0.',
+    tagline: 'Un launcher no oficial de Minecraft: Java Edition para Windows y Linux que cuida tu equipo.',
+    notice: 'NO ES UN PRODUCTO OFICIAL DE MINECRAFT. NO ESTÁ APROBADO POR MOJANG NI MICROSOFT, NI ASOCIADO CON ELLOS.',
+    maker: 'Prometeo Studio hace Prometeo y es responsable de él y de esta web.',
+    rights: '© 2026 Prometeo Studio. Licencia PolyForm Strict 1.0.0.',
     contact: 'Contacto',
     fonts: 'Tipografía Figtree, SIL Open Font License.',
   },
 
   home: {
     title: 'Prometeo Launcher: tus mods, sin darles tu equipo',
-    description: 'Launcher de Minecraft: Java Edition para Windows y Linux. Aísla el juego en un sandbox, instala mods de Modrinth, crea modpacks y no tiene telemetría.',
+    description: 'Launcher no oficial de Minecraft: Java Edition para Windows y Linux. Aísla el juego en un sandbox, instala mods de Modrinth, crea modpacks y no tiene telemetría.',
     h1: ['Juega con mods.', 'Sin darles tu equipo.'],
     lead: 'Prometeo instala y arranca Minecraft: Java Edition con el juego encerrado en un sandbox: los mods trabajan en su carpeta, no en tus documentos.',
     primary: 'Descargas: muy pronto',
@@ -233,8 +234,8 @@ export default {
       ['Al buscar o revisar contenido', 'Búsquedas y huellas de archivos, nunca nombres ni tu identidad', 'Modrinth'],
       ['Al iniciar sesión', 'El acceso a tu cuenta', 'Microsoft y Xbox'],
     ],
-    after: 'El modo sin conexión bloquea todo lo que no hayas pedido. El launcher usa un nombre de cliente HTTP genérico, y el juego que arranca no envía telemetría.',
-    contact: { title: 'Contacto', text: 'Para escribir al proyecto:' },
+    after: 'El modo sin conexión bloquea todo lo que no hayas pedido. El launcher se identifica como Prometeo, con su versión y la dirección de esta web, y nunca dice quién eres. El juego que arranca no envía telemetría.',
+    contact: { title: 'Quién lo hace y contacto', text: 'Prometeo Studio hace Prometeo y es responsable de él. Para escribirnos:' },
     site: {
       title: 'Esta web',
       text: 'Es estática: sin analítica, sin cookies, sin scripts y sin cargar nada de otros sitios. La aloja GitHub Pages, y GitHub registra la dirección IP de quien la visita.',

@@ -1,4 +1,4 @@
-Required Notice: Copyright (c) 2026 The Prometeo Authors
+Required Notice: Copyright (c) 2026 Prometeo Studio
 
 Additional permission: hosting a Minecraft server for a community with this software, including a server funded
 by donations, counts as a noncommercial purpose. Selling server hosting, or offering it as part of a paid service, does
