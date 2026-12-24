@@ -77,6 +77,8 @@ const data = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
+    {/* Proves to Google Search Console whose site this is; it must stay. */}
+    <meta name="google-site-verification" content="MS--qg4vlWdXmUcPEwL7mp2iUPwpbbIlJgmt5gRkic8" />
     <link rel="canonical" href={absolute(pathIn(t.lang))} />
     <link rel="alternate" hreflang="en" href={absolute(pathIn('en'))} />
     <link rel="alternate" hreflang="es" href={absolute(pathIn('es'))} />
