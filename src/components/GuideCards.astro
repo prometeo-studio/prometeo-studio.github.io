@@ -1,9 +1,14 @@
 ---
 import { guidePath, guides } from '../content/index.js';
 
-/** Links to the guides of a language, all of them but `except`. */
-const { lang, except } = Astro.props;
-const items = guides[lang].items.filter((guide) => guide.id !== except);
+/** Links to guides of a language: all of them, those in `only`, or the four that follow the guide `after`. */
+const { lang, only, after } = Astro.props;
+const all = guides[lang].items;
+const next = () => {
+  const at = all.findIndex((guide) => guide.id === after) + 1;
+  return [...all.slice(at), ...all.slice(0, at)].slice(0, 4);
+};
+const items = only ? only.map((id) => all.find((guide) => guide.id === id)) : after ? next() : all;
 ---
 <ul class="guides">
   {items.map((guide) => (

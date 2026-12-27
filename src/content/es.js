@@ -6,7 +6,7 @@ export default {
   skip: 'Saltar al contenido',
   nav: { label: 'Principal', home: 'Launcher', security: 'Seguridad', creator: 'Creador', guides: 'Guías', downloads: 'Descargas', privacy: 'Privacidad' },
   footer: {
-    tagline: 'Un launcher no oficial de Minecraft: Java Edition para Windows y Linux que cuida tu equipo.',
+    tagline: 'Un launcher de Minecraft seguro y no oficial, con mods y modpacks, para Java Edition en Windows y Linux.',
     notice: 'NO ES UN PRODUCTO OFICIAL DE MINECRAFT. NO ESTÁ APROBADO POR MOJANG NI MICROSOFT, NI ASOCIADO CON ELLOS.',
     maker: 'Prometeo Studio hace Prometeo y es responsable de él y de esta web.',
     rights: '© 2026 Prometeo Studio. Licencia PolyForm Strict 1.0.0.',
@@ -15,9 +15,9 @@ export default {
   },
 
   home: {
-    title: 'Prometeo Launcher: launcher de mods para Minecraft Java',
-    description: 'Launcher no oficial de Minecraft: Java Edition para Windows y Linux, gratis y sin anuncios. Instala mods, Fabric, Forge y modpacks con el juego en un sandbox.',
-    kicker: 'Launcher de mods para Minecraft: Java Edition',
+    title: 'Prometeo: launcher de Minecraft seguro, con mods',
+    description: 'Launcher de Minecraft seguro para Windows y Linux, gratis y sin anuncios. Mods, modpacks, Fabric, Forge y NeoForge con el juego en un sandbox. No oficial.',
+    kicker: 'Un launcher seguro para Minecraft',
     h1: ['Juega con mods.', 'Sin darles tu equipo.'],
     lead: 'Prometeo instala y arranca Minecraft: Java Edition con el juego encerrado en un sandbox: los mods trabajan en su carpeta, no en tus documentos.',
     primary: 'Descargas: muy pronto',
@@ -25,7 +25,7 @@ export default {
     facts: ['Windows y Linux', 'Java automático', 'Sin anuncios ni telemetría', 'Con tu cuenta de Microsoft'],
     heroAlt: 'La pantalla Versiones de Prometeo Launcher, con un botón para continuar la última partida y la lista de versiones.',
     loaders: {
-      title: 'Cada versión en su sitio',
+      title: 'Launcher de Minecraft con mods, cada versión en su sitio',
       text: 'Cada instalación tiene su propia carpeta, sus mods, sus mundos y sus ajustes. Probar algo nuevo no rompe lo que ya funciona.',
       names: ['Vanilla', 'Fabric', 'Quilt', 'Forge', 'NeoForge'],
       points: [
@@ -36,7 +36,7 @@ export default {
     },
     mods: {
       eyebrow: 'Mods, shaders y modpacks',
-      title: 'Busca en Modrinth e instala con un clic',
+      title: 'Mods y modpacks de Minecraft, instalados con un clic',
       text: 'El buscador está dentro del launcher, con categorías y filtros. Lo que un mod necesita se instala con él.',
       browseAlt: 'El buscador de mods de Modrinth dentro del launcher, con filtros y botones de instalar.',
       listTitle: 'Sabes de dónde sale cada archivo',
@@ -46,7 +46,7 @@ export default {
     },
     sandbox: {
       eyebrow: 'Sandbox',
-      title: 'El juego, encerrado en su carpeta',
+      title: 'Seguridad en Minecraft: el juego, encerrado en su carpeta',
       text: 'Un mod es un programa. Sin protección puede leer tus archivos y conectarse a donde quiera. Prometeo pone una barrera del sistema operativo entre el juego y el resto de tu equipo.',
       points: [
         ['Tus archivos, fuera', 'El juego escribe en su carpeta. Tus documentos y los datos del navegador quedan fuera de su alcance.'],
@@ -107,6 +107,8 @@ export default {
     faq: {
       title: 'Preguntas frecuentes',
       items: [
+        ['¿Por qué es un launcher de Minecraft seguro?', 'Arranca el juego en un sandbox del sistema operativo, pregunta antes de las conexiones sospechosas, analiza cada jar en busca de malware documentado y comprueba las descargas con huella conocida. Tiene límites, escritos en la página de Seguridad.'],
+        ['¿Puedo jugar en servidores con mods?', 'Sí, en servidores de Minecraft: Java Edition. Instala la misma versión, loader y mods que el servidor, o importa su modpack si es un .mrpack o un .zip normal (no de CurseForge).'],
         ['¿Incluye el juego?', 'No. Prometeo no incluye ni redistribuye Minecraft: lo descarga de Mojang en tu equipo, y juegas con una cuenta de Microsoft que tenga Minecraft: Java Edition.'],
         ['¿Ve mi contraseña?', 'No. La escribes en la página de Microsoft, en tu navegador. El acceso se guarda solo en el llavero del sistema.'],
         ['¿El sandbox me protege de todo?', 'No. Reduce mucho lo que puede hacer un mod malicioso, pero tiene límites. Están escritos en la página de Seguridad.'],
@@ -119,8 +121,8 @@ export default {
   },
 
   security: {
-    title: 'Sandbox para mods de Minecraft: qué protege Prometeo',
-    description: 'Cómo aísla Prometeo el juego, qué conexiones pregunta, qué analiza y qué límites tiene su sandbox.',
+    title: 'Seguridad en Minecraft: un sandbox para mods | Prometeo',
+    description: 'Seguridad de los mods de Minecraft: cómo aísla Prometeo el juego, qué conexiones pregunta, qué malware busca y qué límites tiene su sandbox.',
     h1: 'Seguridad sin letra pequeña',
     lead: 'Un mod corre con los mismos permisos que el juego. Prometeo recorta esos permisos y te dice hasta dónde llega.',
     diagramTitle: 'Qué puede tocar el juego',
@@ -174,7 +176,7 @@ export default {
   },
 
   creator: {
-    title: 'Crear modpacks de Minecraft Java con Prometeo',
+    title: 'Prometeo: crea y prueba modpacks de Minecraft',
     description: 'Crea un modpack para Minecraft: Java Edition, pruébalo, encuentra el mod que rompe el juego, mira de qué depende cada uno y expórtalo.',
     h1: 'De «no arranca» a saber por qué',
     lead: 'El Creador es un espacio aparte para tus propios paquetes: añadir, probar, arreglar y compartir.',
@@ -205,8 +207,8 @@ export default {
   },
 
   downloads: {
-    title: 'Descargar Prometeo Launcher para Windows y Linux',
-    description: 'Prometeo Launcher para Windows y Linux. La primera versión aún no está publicada.',
+    title: 'Descargar Prometeo, un launcher de Minecraft seguro',
+    description: 'Página de descarga de Prometeo, un launcher de Minecraft seguro y con mods para Windows y Linux. La primera versión aún no está publicada.',
     h1: 'Muy pronto',
     lead: 'Aún no hay ninguna versión publicada, y no damos fecha. Así llegará a cada sistema.',
     soon: 'Aún no disponible',

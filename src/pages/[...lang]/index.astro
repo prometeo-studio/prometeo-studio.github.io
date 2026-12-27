@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Shot from '../../components/Shot.astro';
 import GuideCards from '../../components/GuideCards.astro';
 import Sandbox from '../../components/Sandbox.astro';
-import { bothLanguages, guides } from '../../content/index.js';
+import { bothLanguages, guidePath, guides } from '../../content/index.js';
 
 export const getStaticPaths = bothLanguages;
 const { t } = Astro.props;
@@ -13,8 +13,8 @@ const g = guides[t.lang];
 <Base t={t} page="home" title={h.title} description={h.description} faq={h.faq.items}>
   <section class="hero">
     <div class="wrap">
-      <p class="kicker">{h.kicker}</p>
-      <h1>{h.h1[0]}<br /><em>{h.h1[1]}</em></h1>
+      {/* The kicker is part of the heading: it says what Prometeo is in the words people search for. */}
+      <h1><span class="kicker">{h.kicker}</span>{' '}{h.h1[0]}<br /><em>{h.h1[1]}</em></h1>
       <p class="lead">{h.lead}</p>
       <p class="actions">
         <a class="btn" href={`${t.path}downloads/`}>{h.primary}</a>
@@ -165,7 +165,8 @@ const g = guides[t.lang];
         <h2>{g.h1}</h2>
         <p>{g.lead}</p>
       </div>
-      <GuideCards lang={t.lang} />
+      <GuideCards lang={t.lang} only={['safe-launcher', 'safe-mods', 'install-mods', 'performance-mods', 'modded-server', 'secure-server']} />
+      <p class="center"><a class="more" href={`/${guidePath(t.lang)}`}>{g.all}</a></p>
     </div>
   </section>
 

@@ -1,6 +1,8 @@
-"""Draws the pictures shown when a page is shared (public/og-<language>.png, 1200x630). Run with `make og` after the
-screenshots change."""
+"""Draws the pictures shown when a page is shared, 1200x630: public/og-<language>.png and, for each guide,
+public/og/<language>-<id>.png. Run with `make og` after the screenshots or a guide title change."""
 
+import re
+from html import escape
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -18,14 +20,26 @@ em {{ font-style: normal; color: #ff9f5e; display: block; }}
 </style><header><img src="{root}/public/logo.svg" width="48" height="48">Prometeo</header>
 <h1>{first}<em>{second}</em></h1><img class="shot" src="{root}/src/assets/shots/{language}/versions.webp">"""
 
+GUIDE = re.compile(r"id: '([a-z-]+)',\n\s+slug: [^\n]+\n(?:\s+sources: [^\n]+\n)?\s+title: '([^']+)'")
+
+
+def draw(page, markup, target):
+    source = Path("/tmp/og.html")
+    source.write_text(markup, encoding="utf-8")
+    page.goto(source.as_uri())
+    page.wait_for_load_state("networkidle")
+    page.evaluate("document.fonts.ready")
+    page.screenshot(path=target)
+
+
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
     page = browser.new_page(viewport={"width": 1200, "height": 630})
+    (ROOT / "public" / "og").mkdir(exist_ok=True)
     for language, (first, second) in LINES.items():
-        source = Path("/tmp/og.html")
-        source.write_text(PAGE.format(root=ROOT.as_uri(), language=language, first=first, second=second), encoding="utf-8")
-        page.goto(source.as_uri())
-        page.wait_for_load_state("networkidle")
-        page.evaluate("document.fonts.ready")
-        page.screenshot(path=ROOT / "public" / f"og-{language}.png")
+        fill = {"root": ROOT.as_uri(), "language": language}
+        draw(page, PAGE.format(first=first, second=second, **fill), ROOT / "public" / f"og-{language}.png")
+        guides = (ROOT / "src" / "content" / "guides" / f"{language}.js").read_text(encoding="utf-8")
+        for guide, title in GUIDE.findall(guides):
+            draw(page, PAGE.format(first="", second=escape(title), **fill), ROOT / "public" / "og" / f"{language}-{guide}.png")
     browser.close()

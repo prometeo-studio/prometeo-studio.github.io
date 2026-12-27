@@ -6,7 +6,7 @@ export default {
   skip: 'Skip to content',
   nav: { label: 'Main', home: 'Launcher', security: 'Security', creator: 'Creator', guides: 'Guides', downloads: 'Downloads', privacy: 'Privacy' },
   footer: {
-    tagline: 'An unofficial Minecraft: Java Edition launcher for Windows and Linux that looks after your computer.',
+    tagline: 'An unofficial secure launcher for Minecraft: Java Edition, with mods and modpacks, for Windows and Linux.',
     notice: 'NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.',
     maker: 'Prometeo Studio makes Prometeo and is responsible for it and for this website.',
     rights: '© 2026 Prometeo Studio. PolyForm Strict 1.0.0 licence.',
@@ -15,9 +15,9 @@ export default {
   },
 
   home: {
-    title: 'Prometeo Launcher: a mod launcher for Minecraft Java',
-    description: 'An unofficial Minecraft: Java Edition launcher for Windows and Linux, free and with no ads. Install mods, Fabric, Forge and modpacks with the game in a sandbox.',
-    kicker: 'A mod launcher for Minecraft: Java Edition',
+    title: 'Prometeo Launcher: a secure Minecraft launcher for mods',
+    description: 'A secure Minecraft launcher for Windows and Linux, free and with no ads. Mods, modpacks, Fabric, Forge and NeoForge, with the game in a sandbox. Unofficial.',
+    kicker: 'A secure launcher for Minecraft',
     h1: ['Run the mods.', 'Keep your computer.'],
     lead: 'Prometeo installs and starts Minecraft: Java Edition with the game inside a sandbox, so mods work in their own folder and not in your documents.',
     primary: 'Downloads: coming soon',
@@ -25,7 +25,7 @@ export default {
     facts: ['Windows and Linux', 'Java handled for you', 'No ads, no telemetry', 'With your Microsoft account'],
     heroAlt: 'The Versions screen of Prometeo Launcher, with a button to continue the last game and the list of versions.',
     loaders: {
-      title: 'A place for every version',
+      title: 'A Minecraft mod launcher with a place for every version',
       text: 'Each installation has its own folder, mods, worlds and settings. Trying something new does not break what already works.',
       names: ['Vanilla', 'Fabric', 'Quilt', 'Forge', 'NeoForge'],
       points: [
@@ -36,7 +36,7 @@ export default {
     },
     mods: {
       eyebrow: 'Mods, shaders and modpacks',
-      title: 'Search Modrinth and install in one click',
+      title: 'Minecraft mods and modpacks, installed in one click',
       text: 'The browser is inside the launcher, with categories and filters. Whatever a mod requires is installed with it.',
       browseAlt: 'The Modrinth mod browser inside the launcher, with filters and install buttons.',
       listTitle: 'You know where every file came from',
@@ -46,7 +46,7 @@ export default {
     },
     sandbox: {
       eyebrow: 'Sandbox',
-      title: 'The game, kept inside its folder',
+      title: 'Minecraft security: the game stays inside its folder',
       text: 'A mod is a program. Left alone, it can read your files and connect wherever it likes. Prometeo puts an operating system barrier between the game and the rest of your computer.',
       points: [
         ['Your files stay out', 'The game writes to its own folder. Your documents and browser data are out of its reach.'],
@@ -107,6 +107,8 @@ export default {
     faq: {
       title: 'Questions',
       items: [
+        ['What makes it a secure Minecraft launcher?', 'It runs the game in an operating system sandbox, asks before suspicious connections, scans every jar for documented malware and checks downloads that have a known hash. It has limits, listed on the Security page.'],
+        ['Can I play on modded servers?', 'Yes, on Minecraft: Java Edition servers. Install the same version, loader and mods as the server, or import its modpack if it is a .mrpack or a plain .zip (not a CurseForge one).'],
         ['Does it include the game?', 'No. Prometeo does not include or redistribute Minecraft: it downloads it from Mojang to your machine, and you play with a Microsoft account that owns Minecraft: Java Edition.'],
         ['Can it see my password?', 'No. You type it on Microsoft’s own page, in your browser. The access is kept only in your system’s keyring.'],
         ['Does the sandbox protect me from everything?', 'No. It greatly limits what a malicious mod can do, but it has limits. They are listed on the Security page.'],
@@ -119,8 +121,8 @@ export default {
   },
 
   security: {
-    title: 'A sandbox for Minecraft mods: what Prometeo protects',
-    description: 'How Prometeo isolates the game, which connections it asks about, what it scans and where its sandbox stops.',
+    title: 'Minecraft security: a sandbox for mods | Prometeo',
+    description: 'Minecraft mod security: how Prometeo isolates the game, which connections it asks about, what malware it scans for and where its sandbox stops.',
     h1: 'Security without the small print',
     lead: 'A mod runs with the same rights as the game. Prometeo cuts those rights down and tells you how far that goes.',
     diagramTitle: 'What the game can touch',
@@ -174,7 +176,7 @@ export default {
   },
 
   creator: {
-    title: 'Make Minecraft Java modpacks with Prometeo',
+    title: 'Prometeo: build and test Minecraft modpacks',
     description: 'Make a modpack for Minecraft: Java Edition, test it, find the mod that breaks the game, see what depends on what and export it.',
     h1: 'From “it won’t start” to knowing why',
     lead: 'The Creator is a separate space for your own packs: add, test, fix and share.',
@@ -205,8 +207,8 @@ export default {
   },
 
   downloads: {
-    title: 'Download Prometeo Launcher for Windows and Linux',
-    description: 'Prometeo Launcher for Windows and Linux. The first release is not published yet.',
+    title: 'Download Prometeo, a secure Minecraft launcher',
+    description: 'Download page of Prometeo, a secure Minecraft launcher with mods for Windows and Linux. The first release is not published yet.',
     h1: 'Coming soon',
     lead: 'No version has been published yet, and we give no date. This is how it will reach each system.',
     soon: 'Not available yet',

@@ -35,7 +35,8 @@ exception is `404.html`, which is served at any depth and therefore uses `BASE_P
 
 ## Search engines
 
-Every page has its own title (65 characters at most) and description (170), a canonical address and its pair in the other language; the
+The home page and the guides aim at what players search for (secure Minecraft launcher, mods, modded and secure servers).
+A guide carries its own date. Every page has its own title (65 characters at most) and description (170), a canonical address and its pair in the other language; the
 sitemap says the same. `Base.astro` adds data in JSON-LD, which no browser runs: only what the page already says, with no
 ratings or claims. `make check` fails when any of it is missing, repeated or too long. The word Minecraft describes, and never leads,
 the product's name, as Mojang's usage guidelines ask.

@@ -9,6 +9,8 @@ const slug = page === 'home' ? '' : `${page}/`;
 /** This page's address in a language, without the first slash. */
 const pathIn = (lang) => (guide ? guidePath(lang, guide === 'list' ? undefined : guide) : `${languages[lang].path.slice(1)}${slug}`);
 const absolute = (path) => new URL(path, Astro.site).href;
+/** The picture shown when the page is shared: a guide has its own. */
+const picture = article ? `og/${t.lang}-${guide}.png` : t.og.slice(1);
 const links = [
   ['home', ''],
   ['security', 'security/'],
@@ -32,11 +34,12 @@ const data = {
             description,
             url: absolute(pathIn(t.lang)),
             applicationCategory: 'GameApplication',
+            featureList: t.home.sandbox.points.map(([term]) => term),
             operatingSystem: 'Windows, Linux',
             isAccessibleForFree: true,
             creativeWorkStatus: 'Not released yet',
             inLanguage: t.lang,
-            image: absolute(t.og.slice(1)),
+            image: absolute(picture),
             publisher: { '@id': studio['@id'] },
           },
         ]
@@ -50,21 +53,25 @@ const data = {
             inLanguage: t.lang,
             datePublished: article,
             dateModified: article,
-            image: absolute(t.og.slice(1)),
+            image: absolute(picture),
             mainEntityOfPage: absolute(pathIn(t.lang)),
             author: { '@id': studio['@id'] },
             publisher: { '@id': studio['@id'] },
           },
+        ]
+      : []),
+    ...(page === 'home'
+      ? []
+      : [
           {
             '@type': 'BreadcrumbList',
             itemListElement: [
               ['Prometeo Launcher', t.path.slice(1)],
-              [t.nav.guides, guidePath(t.lang)],
-              [title, pathIn(t.lang)],
+              ...(article ? [[t.nav.guides, guidePath(t.lang)]] : []),
+              [article ? title : t.nav[page], pathIn(t.lang)],
             ].map(([name, path], index) => ({ '@type': 'ListItem', position: index + 1, name, item: absolute(path) })),
           },
-        ]
-      : []),
+        ]),
     ...(faq ? [{ '@type': 'FAQPage', mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }] : []),
   ],
 };
@@ -76,6 +83,7 @@ const data = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="color-scheme" content="dark light" />
     {/* Proves to Google Search Console whose site this is; it must stay. */}
     <meta name="google-site-verification" content="MS--qg4vlWdXmUcPEwL7mp2iUPwpbbIlJgmt5gRkic8" />
@@ -86,14 +94,17 @@ const data = {
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content="Prometeo Launcher" />
     <meta property="og:locale" content={t.lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:locale:alternate" content={t.lang === 'es' ? 'en_US' : 'es_ES'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={absolute(pathIn(t.lang))} />
-    <meta property="og:image" content={absolute(t.og.slice(1))} />
+    <meta property="og:image" content={absolute(picture)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
     <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>

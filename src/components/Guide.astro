@@ -7,14 +7,19 @@ import { guidePath, guides, languages } from '../content/index.js';
 const { lang, guide } = Astro.props;
 const t = languages[lang];
 const g = guides[lang];
+/** A paragraph's pieces: text, and links to other guides written as `[words](guide:id)`. */
+const pieces = (text) => text.split(/(\[[^\]]+\]\(guide:[a-z-]+\))/).map((piece) => {
+  const link = piece.match(/^\[([^\]]+)\]\(guide:([a-z-]+)\)$/);
+  return link ? { text: link[1], href: `/${guidePath(lang, link[2])}` } : { text: piece };
+});
 ---
-<Base t={t} page="guides" guide={guide.id} title={guide.title} description={guide.description} faq={guide.faq} article="2026-12-24">
+<Base t={t} page="guides" guide={guide.id} title={guide.title} description={guide.description} faq={guide.faq} article={guide.date}>
   <section class="head">
     <div class="wrap">
       <p class="eyebrow"><a href={`/${guidePath(lang)}`}>{g.title}</a></p>
       <h1 class="long">{guide.title}</h1>
       <p class="lead">{guide.lead}</p>
-      <p class="quiet dated">{g.updated}</p>
+      <p class="quiet dated">{g.updated} {new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(guide.date))}</p>
     </div>
   </section>
   <section class="flush">
@@ -32,7 +37,7 @@ const g = guides[lang];
               </tbody>
             </table>
           )}
-          {section.body?.map((part) => (Array.isArray(part) ? <ul>{part.map((item) => <li>{item}</li>)}</ul> : <p>{part}</p>))}
+          {section.body?.map((part) => (Array.isArray(part) ? <ul>{part.map((item) => <li>{item}</li>)}</ul> : <p>{pieces(part).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}</p>))}
         </section>
       ))}
       <section>
@@ -57,7 +62,7 @@ const g = guides[lang];
   <section>
     <div class="wrap">
       <h2>{g.more}</h2>
-      <GuideCards lang={lang} except={guide.id} />
+      <GuideCards lang={lang} after={guide.id} />
     </div>
   </section>
 </Base>
