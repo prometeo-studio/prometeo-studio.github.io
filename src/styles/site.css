@@ -203,6 +203,9 @@ fieldset:has(#pal-amatista:checked) .frame-amatista,
 fieldset:has(#pal-musgo:checked) .frame-musgo,
 fieldset:has(#pal-carmin:checked) .frame-carmin { visibility: visible; }
 
+.intro.servers { margin: clamp(4rem, 8vw, 6.5rem) 0 0; }
+.intro.servers h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+
 /* Privacy statements and platforms */
 .statements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 3.5rem 0 2rem; }
 .statements div { padding: 0 2rem; border-left: 1px solid var(--line-strong); }

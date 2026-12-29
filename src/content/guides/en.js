@@ -181,7 +181,7 @@ export default {
       sections: [
         { title: 'Get it from a known place', body: ['Modrinth and CurseForge host the packs of their authors. A .zip sent in a chat may carry anything, so treat it like a program. See [how to tell whether mods are safe](guide:safe-mods).'] },
         { title: 'Install it', body: [['Use a launcher that imports the format: .mrpack for Modrinth, or the .zip of CurseForge with a launcher that reads it.', 'Let it create a separate installation. Do not copy the pack over another one.', 'Start it once before changing anything.']] },
-        { title: 'With Prometeo', body: ['Prometeo Launcher imports .mrpack and plain .zip packs, and warns you before importing one that carries programs or scripts. It does not import CurseForge packs, and it is not published yet.'] },
+        { title: 'With Prometeo', body: ['Prometeo Launcher imports .mrpack and plain .zip packs, and warns you before importing one that carries programs or scripts. It also installs the ones offered by a server that runs Prometeo Server: you add its address and choose. It does not import CurseForge packs. Neither the launcher nor Prometeo Server is published yet.'] },
         { title: 'Memory', body: ['Large packs need more than the game alone. 6 GB is a sensible start for a big one; leave memory free for the rest of the system.'] },
       ],
       faq: [

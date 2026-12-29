@@ -110,6 +110,14 @@ const g = guides[t.lang];
       <dl class="columns">
         {h.worlds.points.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
       </dl>
+      <div class="intro servers">
+        <h3>{h.worlds.serversTitle}</h3>
+        <p>{h.worlds.serversText}</p>
+      </div>
+      <dl class="columns">
+        {h.worlds.servers.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
+      </dl>
+      <p class="quiet after">{h.worlds.serversNote}</p>
     </div>
   </section>
 
