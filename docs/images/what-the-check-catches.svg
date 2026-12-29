@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="t d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">What make check refuses</title>
+<desc id="d">Twenty kinds of mistake put into a built site, one at a time, and all refused.</desc>
+<defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff8a3c"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b89f90"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f07a76"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6fd29a"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e8b865"/></marker></defs>
+<rect width="1200" height="520" rx="18" fill="#17120f"/>
+<text x="40" y="52" font-size="26" fill="#f7efe8" font-weight="700" text-anchor="start">What make check refuses</text>
+<text x="40" y="78" font-size="15" fill="#b89f90" font-weight="400" text-anchor="start">Each mistake was put into a copy of the built site on 2026-12-29, and the check was run on it</text>
+<rect x="40" y="104" width="1120" height="390" rx="16" fill="#1d1612" stroke="#6fd29a" stroke-width="2"/>
+<text x="64" y="138" font-size="19" fill="#6fd29a" font-weight="700" text-anchor="start">Refused</text>
+<text x="1136" y="138" font-size="14" fill="#b89f90" font-weight="400" text-anchor="end">20 kinds, 25 mistakes</text>
+<text x="64" y="176" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="92" y="176" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A link or picture that is missing</text>
+<text x="64" y="207" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="92" y="207" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A link to a folder instead of a file</text>
+<text x="64" y="238" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="92" y="238" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A broken #anchor, in any page</text>
+<text x="64" y="269" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="92" y="269" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A script tag</text>
+<text x="64" y="300" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="92" y="300" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A handler written in a tag (onclick)</text>
+<text x="64" y="331" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="92" y="331" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A picture from another site</text>
+<text x="64" y="362" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="92" y="362" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A picture with no alternative text</text>
+<text x="64" y="393" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="92" y="393" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A link to a site not on the list</text>
+<text x="64" y="424" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="92" y="424" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">Another e-mail address</text>
+<text x="64" y="455" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="92" y="455" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">Data for search engines that does not parse</text>
+<text x="624" y="176" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="652" y="176" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A missing page named in that data</text>
+<text x="624" y="207" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="652" y="207" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A wrong or missing canonical address</text>
+<text x="624" y="238" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="652" y="238" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A wrong language address</text>
+<text x="624" y="269" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="652" y="269" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A wrong or missing sharing picture</text>
+<text x="624" y="300" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="652" y="300" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A wrong address in the sitemap</text>
+<text x="624" y="331" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="652" y="331" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A page left out of the sitemap</text>
+<text x="624" y="362" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="652" y="362" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A title over 65 characters</text>
+<text x="624" y="393" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="652" y="393" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">A description under 70 or over 170</text>
+<text x="624" y="424" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="652" y="424" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">Two pages with the same title</text>
+<text x="624" y="455" font-size="16" fill="#6fd29a" font-weight="700" text-anchor="start">✓</text>
+<text x="652" y="455" font-size="15.5" fill="#f7efe8" font-weight="400" text-anchor="start">Two main headings (h1)</text>
+</svg>

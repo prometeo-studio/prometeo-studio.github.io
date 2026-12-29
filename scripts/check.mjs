@@ -1,6 +1,7 @@
 // Serves dist/ in the folder it was built for (BASE_PATH) and, again, in another one, follows every link, image and font
 // from the first pages and fails on anything that does not answer. Also checks that the pages ask nothing of other sites,
-// run no script and that the absolute addresses (canonical, hreflang, sharing image, sitemap) name files that exist.
+// run no script, that every picture has an alternative text, and that each page has its canonical address, sharing image and place
+// in the sitemap, and all of them name files that exist.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { serve } from './serve.mjs';
@@ -47,6 +48,8 @@ async function crawl(prefix, port, start) {
   const server = await serve(root, port, prefix);
   const origin = `http://127.0.0.1:${port}`;
   const seen = new Set();
+  const bodies = new Map();
+  const anchors = [];
   const queue = start.map((path) => ({ url: `${origin}${prefix}${path}`, from: 'start' }));
   while (queue.length) {
     const { url, from } = queue.pop();
@@ -62,16 +65,23 @@ async function crawl(prefix, port, start) {
     }
     if (!/html|css/.test(type)) continue;
     const name = address.slice(origin.length);
+    bodies.set(address, body);
     // Data for search engines (JSON-LD) is not a script that runs, and must be whole.
     const code = body.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (_, text) => {
       try {
-        JSON.parse(text);
+        JSON.parse(text, (_, value) => (typeof value === 'string' && inSite(value.split('#')[0]), value));
       } catch {
         failures.add(`broken data in ${name}`);
       }
       return '';
     });
     if (/<script\b/i.test(code)) failures.add(`script in ${name}`);
+    if (/html/.test(type)) {
+      // Without what is quoted, so that a text cannot look like an attribute.
+      const tags = [...code.matchAll(/<[a-z][^\s>]*((?:"[^"]*"|'[^']*'|[^'">])*)>/gi)].map(([tag, attributes]) => [tag, attributes.replace(/"[^"]*"|'[^']*'/g, '')]);
+      if (tags.some(([, attributes]) => /\son[a-z]+\s*=/i.test(attributes))) failures.add(`handler in ${name}`);
+      if (tags.some(([tag, attributes]) => /^<img\b/i.test(tag) && !/\salt\b/i.test(attributes))) failures.add(`picture without alt in ${name}`);
+    }
     for (const { address: next, loads } of references(type, body)) {
       if (/^https?:/.test(next)) {
         if (inSite(next)) continue;
@@ -81,13 +91,15 @@ async function crawl(prefix, port, start) {
       } else if (!next.startsWith('data:')) {
         const target = new URL(next, address);
         const hash = target.hash.slice(1);
-        const page = next.startsWith('#') ? body : null;
-        if (page && hash && !page.includes(`id="${hash}"`)) failures.add(`no #${hash} in ${name}`);
+        if (hash) anchors.push({ page: target.href.split('#')[0], hash, name });
         // Opened from disk, a link to a folder shows its list of files.
         if (target.pathname.endsWith('/')) failures.add(`link to a folder: ${next} in ${name}`);
         queue.push({ url: target.href, from: name });
       }
     }
+  }
+  for (const { page, hash, name } of anchors) {
+    if (bodies.has(page) && !bodies.get(page).includes(`id="${hash}"`)) failures.add(`no #${hash} in ${page.slice(origin.length)} (from ${name})`);
   }
   server.close();
   return seen.size;
@@ -97,13 +109,18 @@ const all = pages(root).map((file) => file.slice(root.length + 1));
 const relativePages = all.filter((path) => path !== '404.html');
 const published = await crawl(base, 8101, [...relativePages, '404.html', 'sitemap.xml', 'robots.txt']);
 const elsewhere = await crawl('/another/place/', 8102, ['index.html', 'es/index.html']);
-for (const [, address] of readFileSync(join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)) {
+const listed = [...readFileSync(join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, address]) => address);
+for (const address of listed) {
   if (!inSite(address)) failures.add(`sitemap: ${address}`);
 }
 const shown = new Map();
 for (const path of relativePages) {
   const text = readFileSync(join(root, path), 'utf8');
-  for (const [, address] of text.matchAll(/property="og:image" content="([^"]*)"/g)) inSite(address);
+  const address = `${site}/${path.replace(/index\.html$/, '')}`;
+  if (!listed.includes(address)) failures.add(`not in the sitemap: ${path}`);
+  if (!text.includes(`<link rel="canonical" href="${address}"`)) failures.add(`canonical address missing or of another page in ${path}`);
+  const picture = text.match(/property="og:image" content="([^"]*)"/)?.[1];
+  if (!picture || !inSite(picture)) failures.add(`no sharing picture in ${path}`);
   // What a search result shows, and is cut when it is longer.
   const title = text.match(/<title>([^<]*)</)[1];
   const description = text.match(/name="description" content="([^"]*)"/)[1];

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 696" width="1200" height="696" role="img" aria-labelledby="t d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Seven layers</title>
+<desc id="d">What keeps the site and its visitors safe, from having nothing to attack down to GitHub, which is outside this repository.</desc>
+<defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff8a3c"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b89f90"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f07a76"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6fd29a"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e8b865"/></marker></defs>
+<rect width="1200" height="696" rx="18" fill="#17120f"/>
+<text x="40" y="52" font-size="26" fill="#f7efe8" font-weight="700" text-anchor="start">Seven layers, and who keeps each one</text>
+<text x="40" y="78" font-size="15" fill="#b89f90" font-weight="400" text-anchor="start">The first four protect the visitor. The next two protect what is published</text>
+<rect x="40" y="104" width="1120" height="72" rx="14" fill="#2a211c" stroke="#ff8a3c" stroke-width="2.5"/>
+<circle cx="82" cy="140" r="18" fill="#17120f" stroke="#ff8a3c" stroke-width="1.5"/>
+<text x="82" y="146" font-size="17" fill="#f7efe8" font-weight="700" text-anchor="middle">1</text>
+<text x="120" y="135" font-size="17" fill="#ff8a3c" font-weight="700" text-anchor="start">Nothing to attack</text>
+<text x="120" y="158" font-size="14.5" fill="#b89f90" font-weight="400" text-anchor="start">Files only: no server code, no database, no form, no account, no cookie</text>
+<text x="1136" y="135" font-size="14" fill="#ff8a3c" font-weight="600" text-anchor="end">GitHub Pages</text>
+<rect x="40" y="186" width="1120" height="72" rx="14" fill="#2a211c" stroke="#ff8a3c" stroke-width="2.5"/>
+<circle cx="82" cy="222" r="18" fill="#17120f" stroke="#ff8a3c" stroke-width="1.5"/>
+<text x="82" y="228" font-size="17" fill="#f7efe8" font-weight="700" text-anchor="middle">2</text>
+<text x="120" y="217" font-size="17" fill="#ff8a3c" font-weight="700" text-anchor="start">No script in the page</text>
+<text x="120" y="240" font-size="14.5" fill="#b89f90" font-weight="400" text-anchor="start">Tabs and folds work with HTML and CSS. The build is refused if a script tag appears</text>
+<text x="1136" y="217" font-size="14" fill="#ff8a3c" font-weight="600" text-anchor="end">check.mjs</text>
+<rect x="40" y="268" width="1120" height="72" rx="14" fill="#2a211c" stroke="#ff8a3c" stroke-width="2.5"/>
+<circle cx="82" cy="304" r="18" fill="#17120f" stroke="#ff8a3c" stroke-width="1.5"/>
+<text x="82" y="310" font-size="17" fill="#f7efe8" font-weight="700" text-anchor="middle">3</text>
+<text x="120" y="299" font-size="17" fill="#ff8a3c" font-weight="700" text-anchor="start">Nothing from other sites</text>
+<text x="120" y="322" font-size="14.5" fill="#b89f90" font-weight="400" text-anchor="start">Fonts, pictures and style are its own. A resource from outside stops the build</text>
+<text x="1136" y="299" font-size="14" fill="#ff8a3c" font-weight="600" text-anchor="end">check.mjs</text>
+<rect x="40" y="350" width="1120" height="72" rx="14" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="82" cy="386" r="18" fill="#17120f" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="82" y="392" font-size="17" fill="#f7efe8" font-weight="700" text-anchor="middle">4</text>
+<text x="120" y="381" font-size="17" fill="#f7efe8" font-weight="700" text-anchor="start">Links with a list</text>
+<text x="120" y="404" font-size="14.5" fill="#b89f90" font-weight="400" text-anchor="start">Only three outside addresses and one e-mail address may be linked</text>
+<text x="1136" y="381" font-size="14" fill="#b89f90" font-weight="600" text-anchor="end">check.mjs</text>
+<rect x="40" y="432" width="1120" height="72" rx="14" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="82" cy="468" r="18" fill="#17120f" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="82" y="474" font-size="17" fill="#f7efe8" font-weight="700" text-anchor="middle">5</text>
+<text x="120" y="463" font-size="17" fill="#f7efe8" font-weight="700" text-anchor="start">A fixed toolchain</text>
+<text x="120" y="486" font-size="14.5" fill="#b89f90" font-weight="400" text-anchor="start">Image by digest, packages by hash, GitHub actions by full commit</text>
+<text x="1136" y="463" font-size="14" fill="#b89f90" font-weight="600" text-anchor="end">make, workflow</text>
+<rect x="40" y="514" width="1120" height="72" rx="14" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="82" cy="550" r="18" fill="#17120f" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="82" y="556" font-size="17" fill="#f7efe8" font-weight="700" text-anchor="middle">6</text>
+<text x="120" y="545" font-size="17" fill="#f7efe8" font-weight="700" text-anchor="start">A narrow deployment</text>
+<text x="120" y="568" font-size="14.5" fill="#b89f90" font-weight="400" text-anchor="start">The job that builds can only read. Only the job that deploys can write to Pages</text>
+<text x="1136" y="545" font-size="14" fill="#b89f90" font-weight="600" text-anchor="end">workflow</text>
+<rect x="40" y="596" width="1120" height="72" rx="14" fill="#1d1612" stroke="#f07a76" stroke-width="2.5" stroke-dasharray="9 6"/>
+<circle cx="82" cy="632" r="18" fill="#17120f" stroke="#f07a76" stroke-width="1.5"/>
+<text x="82" y="638" font-size="17" fill="#f7efe8" font-weight="700" text-anchor="middle">7</text>
+<text x="120" y="627" font-size="17" fill="#f07a76" font-weight="700" text-anchor="start">GITHUB</text>
+<text x="120" y="650" font-size="14.5" fill="#b89f90" font-weight="400" text-anchor="start">Accounts, HTTPS and hosting. It sees the address of each visitor</text>
+<text x="1136" y="627" font-size="14" fill="#f07a76" font-weight="600" text-anchor="end">outside this repository</text>
+</svg>

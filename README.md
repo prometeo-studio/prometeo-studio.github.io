@@ -9,6 +9,11 @@ The static site of Prometeo Launcher, built with [Astro](https://astro.build) fo
 HTML, CSS, fonts and pictures: no script runs in the browser, there is no analytics and nothing is loaded from other
 sites.
 
+![From the texts to the published page](docs/images/overview.svg)
+
+**[Read the documentation](docs/README.md)**: how to change the site, how it is built and published, what protects its visitors, and what was
+tested and what was not.
+
 Everything runs in Docker through `make`; nothing is installed on the host.
 
 ```sh
@@ -32,13 +37,15 @@ exception is `404.html`, which is served at any depth and therefore uses `BASE_P
 - `src/styles/site.css`: all the styling. Dark by default, light when the system asks for it.
 - `public/`: fonts (Figtree, SIL Open Font License), the logo, the licence and the sharing pictures.
 - `brand/`: the logo at several sizes.
+- `docs/`: the documentation. It is not part of the site.
 
 ## Search engines
 
 The home page and the guides aim at what players search for (secure Minecraft launcher, mods, modded and secure servers).
 A guide carries its own date. Every page has its own title (65 characters at most) and description (170), a canonical address and its pair in the other language; the
 sitemap says the same. `Base.astro` adds data in JSON-LD, which no browser runs: only what the page already says, with no
-ratings or claims. `make check` fails when any of it is missing, repeated or too long. The word Minecraft describes, and never leads,
+ratings or claims. `make check` fails when any of it is missing, repeated or too long, or names nothing
+([how that was tried](docs/testing.md#does-the-check-really-catch-mistakes)). The word Minecraft describes, and never leads,
 the product's name, as Mojang's usage guidelines ask.
 
 ## Screenshots

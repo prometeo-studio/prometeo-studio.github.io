@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" role="img" aria-labelledby="t d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">What was tested, and how</title>
+<desc id="d">For each part of the site, whether it was seen for real, is checked automatically, only with a stand-in, not run, or open.</desc>
+<defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff8a3c"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b89f90"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f07a76"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6fd29a"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e8b865"/></marker></defs>
+<rect width="1200" height="610" rx="18" fill="#17120f"/>
+<text x="40" y="52" font-size="26" fill="#f7efe8" font-weight="700" text-anchor="start">What was tested, and how</text>
+<text x="40" y="78" font-size="15" fill="#b89f90" font-weight="400" text-anchor="start">The filled marks say how each thing was checked, up to 2026-12-29</text>
+<text x="470" y="118" font-size="13.5" fill="#6fd29a" font-weight="700" text-anchor="middle">Real</text>
+<text x="558" y="118" font-size="13.5" fill="#7db4f0" font-weight="700" text-anchor="middle">Automated</text>
+<text x="646" y="118" font-size="13.5" fill="#e8b865" font-weight="700" text-anchor="middle">Stand-in</text>
+<text x="734" y="118" font-size="13.5" fill="#b89f90" font-weight="700" text-anchor="middle">Not run</text>
+<text x="822" y="118" font-size="13.5" fill="#f07a76" font-weight="700" text-anchor="middle">Open</text>
+<rect x="40" y="132" width="1120" height="40" rx="8" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="58" y="157" font-size="15" fill="#f7efe8" font-weight="600" text-anchor="start">Links, pictures and fonts answer</text>
+<circle cx="470" cy="152" r="8" fill="#6fd29a" stroke="#6fd29a" stroke-width="1.5"/>
+<circle cx="558" cy="152" r="8" fill="#7db4f0" stroke="#7db4f0" stroke-width="1.5"/>
+<circle cx="646" cy="152" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="734" cy="152" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="822" cy="152" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="880" y="157" font-size="13.5" fill="#b89f90" font-weight="400" text-anchor="start">every page, on every publication</text>
+<rect x="40" y="178" width="1120" height="40" rx="8" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="58" y="203" font-size="15" fill="#f7efe8" font-weight="600" text-anchor="start">No script, nothing from other sites</text>
+<circle cx="470" cy="198" r="8" fill="#6fd29a" stroke="#6fd29a" stroke-width="1.5"/>
+<circle cx="558" cy="198" r="8" fill="#7db4f0" stroke="#7db4f0" stroke-width="1.5"/>
+<circle cx="646" cy="198" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="734" cy="198" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="822" cy="198" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="880" y="203" font-size="13.5" fill="#b89f90" font-weight="400" text-anchor="start">browser run on every page</text>
+<rect x="40" y="224" width="1120" height="40" rx="8" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="58" y="249" font-size="15" fill="#f7efe8" font-weight="600" text-anchor="start">The published files are the built ones</text>
+<circle cx="470" cy="244" r="8" fill="#6fd29a" stroke="#6fd29a" stroke-width="1.5"/>
+<circle cx="558" cy="244" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="646" cy="244" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="734" cy="244" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="822" cy="244" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="880" y="249" font-size="13.5" fill="#b89f90" font-weight="400" text-anchor="start">192 of 192 the same</text>
+<rect x="40" y="270" width="1120" height="40" rx="8" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="58" y="295" font-size="15" fill="#f7efe8" font-weight="600" text-anchor="start">Works in a subfolder and any folder</text>
+<circle cx="470" cy="290" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="558" cy="290" r="8" fill="#7db4f0" stroke="#7db4f0" stroke-width="1.5"/>
+<circle cx="646" cy="290" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="734" cy="290" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="822" cy="290" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="880" y="295" font-size="13.5" fill="#b89f90" font-weight="400" text-anchor="start">two builds, two folders</text>
+<rect x="40" y="316" width="1120" height="40" rx="8" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="58" y="341" font-size="15" fill="#f7efe8" font-weight="600" text-anchor="start">Opened from disk</text>
+<circle cx="470" cy="336" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="558" cy="336" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="646" cy="336" r="8" fill="#e8b865" stroke="#e8b865" stroke-width="1.5"/>
+<circle cx="734" cy="336" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="822" cy="336" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="880" y="341" font-size="13.5" fill="#b89f90" font-weight="400" text-anchor="start">Chromium: works, one font notice</text>
+<rect x="40" y="362" width="1120" height="40" rx="8" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="58" y="387" font-size="15" fill="#f7efe8" font-weight="600" text-anchor="start">Layout at three widths</text>
+<circle cx="470" cy="382" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="558" cy="382" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="646" cy="382" r="8" fill="#e8b865" stroke="#e8b865" stroke-width="1.5"/>
+<circle cx="734" cy="382" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="822" cy="382" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="880" y="387" font-size="13.5" fill="#b89f90" font-weight="400" text-anchor="start">Chromium only, no page too wide</text>
+<rect x="40" y="408" width="1120" height="40" rx="8" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="58" y="433" font-size="15" fill="#f7efe8" font-weight="600" text-anchor="start">The deployment on GitHub</text>
+<circle cx="470" cy="428" r="8" fill="#6fd29a" stroke="#6fd29a" stroke-width="1.5"/>
+<circle cx="558" cy="428" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="646" cy="428" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="734" cy="428" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="822" cy="428" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="880" y="433" font-size="13.5" fill="#b89f90" font-weight="400" text-anchor="start">seven runs of seven</text>
+<rect x="40" y="454" width="1120" height="40" rx="8" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="58" y="479" font-size="15" fill="#f7efe8" font-weight="600" text-anchor="start">Safari, Firefox and real phones</text>
+<circle cx="470" cy="474" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="558" cy="474" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="646" cy="474" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="734" cy="474" r="8" fill="#b89f90" stroke="#b89f90" stroke-width="1.5"/>
+<circle cx="822" cy="474" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="880" y="479" font-size="13.5" fill="#b89f90" font-weight="400" text-anchor="start">no run recorded</text>
+<rect x="40" y="500" width="1120" height="40" rx="8" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="58" y="525" font-size="15" fill="#f7efe8" font-weight="600" text-anchor="start">Screen readers and contrast</text>
+<circle cx="470" cy="520" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="558" cy="520" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="646" cy="520" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="734" cy="520" r="8" fill="#b89f90" stroke="#b89f90" stroke-width="1.5"/>
+<circle cx="822" cy="520" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="880" y="525" font-size="13.5" fill="#b89f90" font-weight="400" text-anchor="start">no run recorded</text>
+<rect x="40" y="546" width="1120" height="40" rx="8" fill="#2a211c" stroke="#4a3a30" stroke-width="1.5"/>
+<text x="58" y="571" font-size="15" fill="#f7efe8" font-weight="600" text-anchor="start">Known faults in the build tools</text>
+<circle cx="470" cy="566" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="558" cy="566" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="646" cy="566" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="734" cy="566" r="8" fill="none" stroke="#4a3a30" stroke-width="1.5"/>
+<circle cx="822" cy="566" r="8" fill="#f07a76" stroke="#f07a76" stroke-width="1.5"/>
+<text x="880" y="571" font-size="13.5" fill="#b89f90" font-weight="400" text-anchor="start">npm audit: 5, none reaches the visitor</text>
+</svg>
