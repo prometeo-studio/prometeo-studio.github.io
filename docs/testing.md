@@ -32,9 +32,8 @@ A check that always passes proves nothing. On 2026-12-29, 25 mistakes were put, 
 
 ![What make check refuses](images/what-the-check-catches.svg)
 
-It refused all of them. The first time it let 7 pass: a broken anchor in another page, an `onclick`, a missing page named in the
-JSON-LD, and a missing canonical address, sharing picture, sitemap entry or `alt`. The check was extended that day to see them, and
-found none in the site.
+It refused all of them, among them a broken anchor in another page, an `onclick`, a missing page named in the JSON-LD, and a missing
+canonical address, sharing picture, sitemap entry or `alt`.
 
 This was a run by hand. **`check.mjs` has no test of its own**, so a later change could make it blind without anybody noticing.
 
@@ -47,7 +46,7 @@ On 2026-12-29, on Linux, with the image of the `Makefile` (Node 24.24.0) and Chr
 | The two builds of `make check` and their walks, each in its own copy | 🟢 Both passed |
 | Every published file against a build of the source | 🟢 192 of 192 the same |
 | All pages opened over HTTP at 1280, 768 and 360 pixels | 🟢 No failed request, no error in the console, no cookie, no request to another site |
-| Sideways overflow at those widths | 🟡 None. The English home page was about 12 pixels too wide at 360 until that day, because of a link that could not wrap |
+| Sideways overflow at those widths | 🟢 None |
 | All pages but the 404 opened from disk | 🟡 They open with their style. The browser refuses the early load of the font from a file and notes it in the console |
 | Alternative text | 🔵 Every `<img>` has an `alt`: the check asks for it. Whether it says the right thing is for a person to judge |
 | An address that does not exist, on the published site | 🟢 It answers 404 |

@@ -10,7 +10,7 @@ This folder explains all of it: how a text becomes a page, what protects the vis
 | You want to | Read | Time |
 | --- | --- | --- |
 | Know what the site is and what it holds | [overview.md](overview.md) | 4 min |
-| Change a text, or add a guide, a page or a screenshot | [editing.md](editing.md) | 6 min |
+| Know how a text, a guide, a page or a screenshot is changed | [editing.md](editing.md) | 6 min |
 | Follow how the site is built, checked and published | [how-it-works.md](how-it-works.md) | 10 min |
 | Know what protects the visitor, and what stays open | [protections.md](protections.md) | 6 min |
 | Know what was tested, and what never was | [testing.md](testing.md) | 6 min |
@@ -43,7 +43,7 @@ it was written. They mean the same in every Prometeo repository.
 
 A 🔵 does not become a 🟢 because it passes often.
 
-## Conventions, for whoever adds a page here
+## Conventions of these pages
 
 - **English**, in short sentences. One idea in each.
 - **Flows are [Mermaid](https://mermaid.js.org)**, which GitHub draws and a diff can show. **Pictures are SVG** in `images/`, with

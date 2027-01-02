@@ -56,7 +56,7 @@ const g = guides[t.lang];
         <h2>{h.mods.title}</h2>
         <p>{h.mods.text}</p>
       </div>
-      <Shot t={t} name="browse" alt={h.mods.browseAlt} />
+      <Shot t={t} name="search" alt={h.mods.browseAlt} />
       <div class="split flip">
         <div>
           <h3>{h.mods.listTitle}</h3>
@@ -111,6 +111,10 @@ const g = guides[t.lang];
         {h.worlds.points.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
       </dl>
       <div class="intro servers">
+        <h3>{h.worlds.publicTitle}</h3>
+        <p>{h.worlds.publicText}</p>
+      </div>
+      <div class="intro servers">
         <h3>{h.worlds.serversTitle}</h3>
         <p>{h.worlds.serversText}</p>
       </div>
@@ -122,6 +126,24 @@ const g = guides[t.lang];
   </section>
 
   <section>
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">{h.pictures.eyebrow}</p>
+        <h2>{h.pictures.title}</h2>
+        <p>{h.pictures.text}</p>
+      </div>
+      <Shot t={t} name="skins" alt={h.pictures.skinsAlt} />
+      <div class="split flip">
+        <div>
+          <h3>{h.pictures.shotsTitle}</h3>
+          <p>{h.pictures.shotsText}</p>
+        </div>
+        <Shot t={t} name="screenshots" alt={h.pictures.shotsAlt} sizes="(min-width: 60rem) 700px, 120vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
     <div class="wrap looks">
       <div class="intro">
         <h2>{h.looks.title}</h2>
@@ -144,7 +166,7 @@ const g = guides[t.lang];
     </div>
   </section>
 
-  <section class="band">
+  <section>
     <div class="wrap">
       <h2 class="center">{h.privacy.title}</h2>
       <div class="statements">
@@ -158,7 +180,7 @@ const g = guides[t.lang];
     </div>
   </section>
 
-  <section>
+  <section class="band">
     <div class="wrap faq">
       <h2>{h.faq.title}</h2>
       <div>

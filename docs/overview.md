@@ -15,11 +15,11 @@ The site is dark by default and light when the visitor's system asks for it. One
 
 | Page | What it says | Template |
 | --- | --- | --- |
-| Home | The launcher in one page, with screenshots, questions and six guides | `src/pages/[...lang]/index.astro` |
+| Home | The launcher in one page, with screenshots, search, servers, skins, questions and six guides | `src/pages/[...lang]/index.astro` |
 | Security | The layers, when it asks, **what it does not protect**, and what each system uses | `src/pages/[...lang]/security.astro` |
 | Creator | Building and testing modpacks | `src/pages/[...lang]/creator.astro` |
 | Downloads | How each system will get it. Today every card says "Not available yet" | `src/pages/[...lang]/downloads.astro` |
-| Privacy | The connections of the launcher, this website and the licence | `src/pages/[...lang]/privacy.astro` |
+| Privacy | The connections of the launcher, what a server sees, this website and the licence | `src/pages/[...lang]/privacy.astro` |
 | Guides | A list and 13 articles, useful with any launcher | `src/components/GuideList.astro`, `Guide.astro` |
 | 404 | "This page does not exist", in both languages | `src/pages/404.astro` |
 
@@ -46,8 +46,7 @@ flowchart LR
     S["Search engines"] -->|sitemap, JSON-LD| G
 ```
 
-The source and the public copy hold **the same files**. If you are reading this in `prometeo-studio.github.io`, you have all of
-it: you can build and check the site there. A change made only in the public copy is lost, because the next publication
+The source and the public copy hold **the same files**. A change made only in the public copy is lost, because the next publication
 replaces every file.
 
 ## Not official

@@ -11,10 +11,10 @@ sites.
 
 ![From the texts to the published page](docs/images/overview.svg)
 
-**[Read the documentation](docs/README.md)**: how to change the site, how it is built and published, what protects its visitors, and what was
+**[Read the documentation](docs/README.md)**: how the site is changed, built and published, what protects its visitors, and what was
 tested and what was not.
 
-Everything runs in Docker through `make`; nothing is installed on the host.
+These commands are the studio's own reference. Everything runs in Docker through `make`; nothing is installed on the host.
 
 ```sh
 make build     # The site, into dist/
@@ -51,7 +51,7 @@ the product's name, as Mojang's usage guidelines ask.
 ## Screenshots
 
 `src/assets/shots/<language>/` comes from the launcher repository: `make build-release` and then `make e2e-showcase`
-there, and `make shots` here. The content is made up (versions, worlds, the account "Player", mods published on
+there, and `make shots` here. The content is made up (versions, worlds, screenshots, skins, the account "Player", mods published on
 Modrinth). The container cannot run a sandbox or a game, so the protection state, the connection question, the result of
 the test game and the worlds are prepared by the script; its header says how.
 
@@ -59,6 +59,11 @@ the test game and the worlds are prepared by the script; its header says how.
 
 `.github/workflows/pages.yml` checks and builds the site and deploys it to GitHub Pages on every push to `main`.
 Pages must be set to deploy from GitHub Actions.
+
+## License
+
+Copyright (c) 2026 Prometeo Studio. The terms are in [`public/LICENSE.txt`](public/LICENSE.txt). The site's code may not be changed or
+distributed, and outside contributions are not accepted.
 
 ## Dependencies
 

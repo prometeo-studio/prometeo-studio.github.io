@@ -1,4 +1,4 @@
-// Las guías en español. `id` une cada una con la suya en inglés. Un párrafo es un texto; una lista, un array; una tabla, `head` y `rows`.
+// The guides in Spanish. `id` joins each one with its English one. A paragraph is a text; a list, an array; a table, `head` and `rows`.
 export default {
   base: 'guias',
   title: 'Guías de Minecraft: mods y servidores',

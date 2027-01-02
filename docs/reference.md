@@ -74,7 +74,7 @@ Astro is the only direct dependency. It builds the pages and resizes the picture
 | Kind | Number | From |
 | --- | --- | --- |
 | Pages | 39 | `src/pages/` |
-| Screenshots | 116 WebP | 30 originals, in several widths |
+| Screenshots | 134 WebP | 36 originals, in several widths |
 | Sharing pictures and icon | 29 PNG | `public/` |
 | Logo | 1 SVG | `public/logo.svg` |
 | Fonts | 2 WOFF2 | Figtree, Latin and extended Latin |

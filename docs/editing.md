@@ -1,6 +1,6 @@
-# Changing the site
+# How the site is changed
 
-You need Docker and `make`. Nothing is installed on your computer.
+The studio's own steps. Everything runs in Docker through `make`.
 
 ```mermaid
 flowchart LR
@@ -82,11 +82,11 @@ sequenceDiagram
 `make shots` **deletes** `src/assets/shots/` before it copies, and expects the launcher beside this folder. In a page, use
 `<Shot t={t} name="java" alt="…" />`: it picks the file of the language, and the build stops if there is none.
 
-What they show is made up: versions, worlds, the account "Player". A container cannot run the sandbox nor the game, so the
+What they show is made up: versions, worlds, screenshots, skins, the account "Player". A container cannot run the sandbox nor the game, so the
 protection state, the connection question and the result of the test game are prepared. **A screenshot is not evidence that a
 protection works.** That evidence is in the documentation of the launcher and the core.
 
-## Before you say something about the launcher
+## What is said about the launcher
 
 - Say what it does today, and check it in the code or the documentation of the launcher.
 - When a protection has a limit, the limit goes on the Security page.
